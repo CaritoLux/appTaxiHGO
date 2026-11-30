@@ -1,5 +1,6 @@
 package mx.com.bandline.apptaxihgo.view
 
+import android.app.Activity
 import android.media.RingtoneManager
 import android.os.CountDownTimer
 import android.view.HapticFeedbackConstants
@@ -13,7 +14,7 @@ import mx.com.bandline.apptaxihgo.R
 import mx.com.bandline.apptaxihgo.model.dataOferta
 
 class HojaOferta(
-    private val actividad: clsActividadBase,
+    private val actividad: Activity,
     private val alResponder: (aceptar: Boolean) -> Unit,
     private val alVencer: () -> Unit
 ) {
@@ -23,10 +24,12 @@ class HojaOferta(
 
     fun mostrar(oferta: dataOferta) {
         cerrar()
-        val v = actividad.layoutInflater.inflate(R.layout.hoja_oferta, null)
-        v.findViewById<TextView>(R.id.tv_tarifa).text = clsFormato.moneda(oferta.tarifaEstimada)
+        val v = actividad.layoutInflater.inflate(R.layout.activity_hoja_oferta, null)
+        v.findViewById<TextView>(R.id.tv_tarifa).text = clsFormatoConductor.moneda(oferta.tarifaEstimada)
         v.findViewById<TextView>(R.id.tv_distancia).text = actividad.getString(
-            R.string.a_distancia_de_ti, clsFormato.km(oferta.distanciaAOrigenKm), clsFormato.minutos(oferta.minutosAOrigen)
+            R.string.a_distancia_de_ti,
+            clsFormatoConductor.km(oferta.distanciaAOrigenKm),
+            clsFormatoConductor.minutos(oferta.minutosAOrigen)
         )
         v.findViewById<TextView>(R.id.tv_origen).text = oferta.origen.direccion
         v.findViewById<TextView>(R.id.tv_destino).text = oferta.destino.direccion
@@ -34,7 +37,7 @@ class HojaOferta(
         tvReferencia.text = actividad.getString(R.string.referencia_de, oferta.referencia ?: "")
         tvReferencia.visibility = if (oferta.referencia.isNullOrBlank()) View.GONE else View.VISIBLE
         v.findViewById<TextView>(R.id.tv_pasajero).text = oferta.pasajero
-        v.findViewById<TextView>(R.id.tv_calificacion_pasajero).text = clsFormato.calificacion(oferta.calificacionPasajero)
+        v.findViewById<TextView>(R.id.tv_calificacion_pasajero).text = clsFormatoConductor.calificacionSinIcono(oferta.calificacionPasajero)
 
         val aceptar: MaterialButton = v.findViewById(R.id.btn_aceptar)
         val rechazar: MaterialButton = v.findViewById(R.id.btn_rechazar)
@@ -73,7 +76,6 @@ class HojaOferta(
         try {
             RingtoneManager.getRingtone(actividad, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))?.play()
         } catch (e: Exception) {
-            // sin sonido disponible
         }
     }
 
@@ -84,5 +86,6 @@ class HojaOferta(
         cuenta = null
         dialogo?.dismiss()
         dialogo = null
+        botones = emptyList()
     }
 }

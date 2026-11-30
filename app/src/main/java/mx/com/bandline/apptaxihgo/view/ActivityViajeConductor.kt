@@ -2,43 +2,67 @@ package mx.com.bandline.apptaxihgo.view
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.location.Location
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
 import android.view.View
+import android.widget.EditText
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import mx.com.bandline.apptaxihgo.R
-import mx.com.bandline.apptaxihgo.model.Destino
+import mx.com.bandline.apptaxihgo.model.ConductorModel
+import mx.com.bandline.apptaxihgo.model.clsUbicacion
+import mx.com.bandline.apptaxihgo.model.dataTaxiCercano
 import mx.com.bandline.apptaxihgo.model.dataViaje
 import mx.com.bandline.apptaxihgo.presenter.ViajeConductorContract
 import mx.com.bandline.apptaxihgo.presenter.ViajeConductorPresenter
-import mx.com.bandline.apptaxihgo.model.clsGeo
-import mx.com.bandline.apptaxihgo.model.clsUbicacion
+import org.maplibre.android.MapLibre
 
 
-class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
+class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View {
 
     companion object {
-        private const val ESPERA_NO_SE_PRESENTO_S = 300
+        private const val SEGUNDOS_ENTRE_LECTURAS_GPS = 4
     }
 
-    private lateinit var presenter: ViajeConductorContract.Presenter
+    private lateinit var presenter: ViajeConductorPresenter
     private lateinit var mapa: clsMapa
-    private lateinit var ubicacion: clsUbicacion
     private lateinit var hoja: View
     private lateinit var tvEtiqueta: TextView
     private lateinit var tvTitulo: TextView
     private lateinit var btnPrincipal: MaterialButton
     private lateinit var btnCancelar: MaterialButton
+    private lateinit var pbCargando: View
+    private lateinit var banner: View
+    private lateinit var tvBanner: TextView
+
+    private var token = ""
     private var viaje: dataViaje? = null
-    private var hojaMotivos: clsHojaMotivos? = null
-    private var yo: Location? = null
+    private var yoLat: Double? = null
+    private var yoLng: Double? = null
     private var estadoMostrado = ""
-    private var llegadaBase = 0L
+    private var lecturasGps: Job? = null
+    private var dialogo: AlertDialog? = null
+    private var dialogoCancelar: AlertDialog? = null
+    private var tvErrorCancelar: TextView? = null
+
     private val reloj = Handler(Looper.getMainLooper())
     private val tic = object : Runnable {
         override fun run() {
@@ -49,19 +73,34 @@ class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MapLibre.getInstance(this)
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
         setContentView(R.layout.activity_viaje_conductor)
-        ajustarBordes(findViewById(R.id.capa_superior), abajo = false, consumir = false)
-        ajustarBordes(findViewById(R.id.contenido_hoja), arriba = false, consumir = false)
-        presenter = ViajeConductorPresenter(this)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(barras.left, barras.top, barras.right, barras.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+
+        token = clsNavegacion.token(this)
+        if (token.isEmpty()) {
+            clsNavegacion.irALogin(this)
+            return
+        }
+
+        presenter = ViajeConductorPresenter(this, ConductorModel(token))
         presenter.iniciar(intent.getIntExtra(clsNavegacion.EXTRA_ID_VIAJE, 0))
-        ubicacion = clsUbicacion(this)
-        mapa = clsMapa(findViewById(R.id.mapa), this, savedInstanceState)
+        mapa = clsMapa(this, findViewById(R.id.mapa), lifecycle)
 
         hoja = findViewById(R.id.hoja)
         tvEtiqueta = findViewById(R.id.tv_etiqueta)
         tvTitulo = findViewById(R.id.tv_titulo)
         btnPrincipal = findViewById(R.id.btn_principal)
         btnCancelar = findViewById(R.id.btn_cancelar)
+        pbCargando = findViewById(R.id.pb_cargando)
+        banner = findViewById(R.id.banner)
+        tvBanner = findViewById(R.id.tv_banner)
+        banner.visibility = View.GONE
 
         btnPrincipal.setOnClickListener { accionPrincipal() }
         btnCancelar.setOnClickListener { presenter.pedirCancelar() }
@@ -71,30 +110,43 @@ class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
 
     override fun onStart() {
         super.onStart()
+        if (token.isEmpty()) return
         presenter.reanudar()
-        conPermisoUbicacion(alConceder = {
-            ubicacion.obtenerActual { l -> l?.let { nuevaLectura(it) } }
-            ubicacion.iniciar(4000) { nuevaLectura(it) }
-        })
+        iniciarGps()
         reloj.post(tic)
     }
 
     override fun onStop() {
-        presenter.pausar()
-        ubicacion.detener()
-        reloj.removeCallbacks(tic)
+        if (token.isNotEmpty()) {
+            presenter.pausar()
+            detenerGps()
+            reloj.removeCallbacks(tic)
+        }
         super.onStop()
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        mapa.guardarEstado(outState)
+
+    private fun iniciarGps() {
+        if (!clsUbicacion.tienePermiso(this) || lecturasGps?.isActive == true) return
+        lecturasGps = CoroutineScope(Dispatchers.Main).launch {
+            while (isActive) {
+                val l = clsUbicacion.obtener(this@ActivityViajeConductor)
+                if (l != null) nuevaLectura(l.latitude, l.longitude)
+                delay(SEGUNDOS_ENTRE_LECTURAS_GPS * 1000L)
+            }
+        }
     }
 
-    private fun nuevaLectura(l: Location) {
-        yo = l
-        mapa.ponerYo(l.latitude, l.longitude)
-        presenter.ubicacionNueva(l.latitude, l.longitude)
+    private fun detenerGps() {
+        lecturasGps?.cancel()
+        lecturasGps = null
+    }
+
+    private fun nuevaLectura(lat: Double, lng: Double) {
+        yoLat = lat
+        yoLng = lng
+        mapa.ponerTaxis(listOf(dataTaxiCercano(lat = lat, lng = lng)))
+        presenter.ubicacionNueva(lat, lng)
         if (viaje?.estado == "ASIGNADO") mostrarDistanciaAlOrigen()
     }
 
@@ -104,8 +156,8 @@ class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
         estadoMostrado = viaje.estado
         val p = viaje.pasajero
         findViewById<TextView>(R.id.tv_pasajero).text = p?.nombre ?: ""
-        findViewById<TextView>(R.id.tv_iniciales).text = clsFormato.iniciales(p?.nombre ?: "")
-        findViewById<TextView>(R.id.tv_calificacion).text = clsFormato.calificacion(p?.calificacion)
+        findViewById<TextView>(R.id.tv_iniciales).text = clsFormatoViaje.iniciales(p?.nombre ?: "")
+        findViewById<TextView>(R.id.tv_calificacion).text = clsFormatoConductor.calificacionSinIcono(p?.calificacion)
         findViewById<View>(R.id.btn_llamar).visibility = if (p?.telefono.isNullOrBlank()) View.GONE else View.VISIBLE
         findViewById<TextView>(R.id.tv_origen).text = viaje.origen.direccion
         findViewById<TextView>(R.id.tv_destino).text = viaje.destino.direccion
@@ -122,69 +174,83 @@ class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
             }
             "EN_ORIGEN" -> {
                 tvEtiqueta.setText(R.string.etiqueta_llegaste)
-                val esperado = ESPERA_NO_SE_PRESENTO_S - (viaje.segundosParaNoSePresento ?: ESPERA_NO_SE_PRESENTO_S)
-                llegadaBase = SystemClock.elapsedRealtime() - esperado * 1000L
                 mostrarEspera()
                 btnPrincipal.setText(R.string.iniciar_viaje)
             }
-            else -> { // EN_CURSO
-                tvEtiqueta.text = getString(R.string.etiqueta_cobra, clsFormato.moneda(viaje.tarifa))
+            else -> {
+                tvEtiqueta.text = getString(R.string.etiqueta_cobra, clsFormatoViaje.moneda(viaje.tarifa))
                 tvTitulo.text = getString(R.string.hacia, viaje.destino.direccion.substringBefore(","))
                 btnPrincipal.setText(R.string.finalizar_viaje)
             }
         }
 
+        val enCurso = viaje.estado == "EN_CURSO"
         mapa.ponerOrigen(viaje.origen.lat, viaje.origen.lng)
-        mapa.ponerDestino(if (viaje.estado == "EN_CURSO") viaje.destino.lat else null, if (viaje.estado == "EN_CURSO") viaje.destino.lng else null)
-        mapa.ponerRuta(if (viaje.estado == "EN_CURSO") viaje.ruta else emptyList())
+        mapa.ponerDestino(if (enCurso) viaje.destino.lat else null, if (enCurso) viaje.destino.lng else null)
+        mapa.ponerRuta(if (enCurso) viaje.ruta else emptyList())
         if (cambio) {
             val puntos = mutableListOf<Pair<Double, Double>>()
-            yo?.let { puntos.add(it.latitude to it.longitude) }
-            if (viaje.estado == "EN_CURSO") {
+            val lat = yoLat
+            val lng = yoLng
+            if (lat != null && lng != null) puntos.add(lat to lng)
+            if (enCurso) {
                 puntos.add(viaje.destino.lat to viaje.destino.lng)
-                viaje.ruta.filter { it.size >= 2 }.forEach { puntos.add(it[0] to it[1]) }
+                viaje.ruta.filter { it.size >= 2 }.forEach { puntos.add(it[1] to it[0]) } // ruta viene [lng, lat]
             } else {
                 puntos.add(viaje.origen.lat to viaje.origen.lng)
             }
-            hoja.post { mapa.encuadrar(puntos, hoja.height) }
+            encuadrarMapa(puntos, hoja)
         }
+    }
+
+    private fun encuadrarMapa(puntos: List<Pair<Double, Double>>, hoja: View) {
+        if (puntos.isEmpty()) return
+        val lats = puntos.map { it.first }
+        val lngs = puntos.map { it.second }
+        val area = if (clsUbicacion.distanciaMetros(lats.min(), lngs.min(), lats.max(), lngs.max()) > 250) {
+            puntos
+        } else {
+            val lat = (lats.min() + lats.max()) / 2
+            val lng = (lngs.min() + lngs.max()) / 2
+            puntos + listOf(lat - 0.0025 to lng - 0.0025, lat + 0.0025 to lng + 0.0025)
+        }
+        hoja.post { mapa.encuadrar(area, hoja.height + (24 * resources.displayMetrics.density).toInt()) }
     }
 
     private fun mostrarDistanciaAlOrigen() {
         val v = viaje ?: return
-        val l = yo
-        tvTitulo.text = if (l == null) v.origen.direccion.substringBefore(",") else getString(
-            R.string.a_metros_del_punto,
-            clsFormato.metros(clsGeo.distanciaMetros(l.latitude, l.longitude, v.origen.lat, v.origen.lng).toInt())
-        )
+        val lat = yoLat
+        val lng = yoLng
+        tvTitulo.text = if (lat == null || lng == null) {
+            v.origen.direccion.substringBefore(",")
+        } else {
+            val metros = clsUbicacion.distanciaMetros(lat, lng, v.origen.lat, v.origen.lng).toInt()
+            getString(R.string.a_metros_del_punto, clsFormatoConductor.metros(metros))
+        }
     }
 
-    /** "Esperando a Ana R. · 2:15" (cuenta desde que marcó Llegué). */
     private fun mostrarEspera() {
         val v = viaje ?: return
         if (v.estado != "EN_ORIGEN") return
-        val segundos = ((SystemClock.elapsedRealtime() - llegadaBase) / 1000).toInt()
-        tvTitulo.text = getString(R.string.esperando_a, v.pasajero?.nombre ?: "", clsFormato.cronometro(segundos))
+        val segundos = presenter.segundosEsperando() ?: 0
+        tvTitulo.text = getString(R.string.esperando_a, v.pasajero?.nombre ?: "", clsFormatoConductor.cronometro(segundos))
     }
 
     private fun accionPrincipal() {
         val v = viaje ?: return
         when (v.estado) {
             "ASIGNADO" -> presenter.llegue()
-            "EN_ORIGEN" -> mostrarHoja(
+            "EN_ORIGEN" -> mostrarDialogo(
                 getString(R.string.confirmar_inicio_titulo), getString(R.string.confirmar_inicio_mensaje),
-                getString(R.string.si_iniciar), icono = R.drawable.ic_persona,
-                textoSecundario = getString(R.string.todavia_no), alPrincipal = { presenter.iniciarViaje() }
-            )
-            "EN_CURSO" -> mostrarHoja(
-                getString(R.string.confirmar_fin_titulo), getString(R.string.cobra_efectivo, clsFormato.moneda(v.tarifa)),
-                getString(R.string.finalizar_viaje), icono = R.drawable.ic_efectivo,
-                textoSecundario = getString(R.string.seguir_en_viaje), alPrincipal = { presenter.finalizar() }
-            )
+                getString(R.string.si_iniciar), getString(R.string.todavia_no)
+            ) { presenter.iniciarViaje() }
+            "EN_CURSO" -> mostrarDialogo(
+                getString(R.string.confirmar_fin_titulo), getString(R.string.cobra_efectivo, clsFormatoViaje.moneda(v.tarifa)),
+                getString(R.string.finalizar_viaje), getString(R.string.seguir_en_viaje)
+            ) { presenter.finalizar() }
         }
     }
 
-    /** Abre Google Maps / OsmAnd / cualquier app de mapas con el punto de recogida o el destino. */
     private fun navegar() {
         val v = viaje ?: return
         val p = if (v.estado == "EN_CURSO") v.destino else v.origen
@@ -192,7 +258,7 @@ class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: ActivityNotFoundException) {
-            snackbar(getString(R.string.sin_app_mapas))
+            mostrarError(getString(R.string.sin_app_mapas))
         }
     }
 
@@ -201,64 +267,139 @@ class ActivityViajeConductor : clsActividadBase(), ViajeConductorContract.View {
         try {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$telefono")))
         } catch (e: ActivityNotFoundException) {
-            snackbar(getString(R.string.sin_telefono))
+            mostrarError(getString(R.string.sin_telefono))
         }
     }
 
     override fun viajeFinalizado(viaje: dataViaje) {
-        // Calificar al pasajero es del Módulo 3; si todavía no está en el proyecto se regresa al inicio
-        if (clsNavegacion.irACalificar(this, viaje)) finish() else irA(Destino.InicioConductor)
+        // Calificar al pasajero (C21) es del Módulo 3; si todavía no está en el proyecto se regresa al inicio
+        if (clsNavegacion.irACalificar(this, viaje.idViaje)) {
+            finish()
+        } else {
+            Toast.makeText(this, "Viaje finalizado. Cobra " + clsFormatoViaje.moneda(viaje.tarifa) + " en efectivo.", Toast.LENGTH_LONG).show()
+            irAlInicioConductor()
+        }
     }
 
-    // ---------------------------------------------------------------- Cancelar (C22)
 
     override fun mostrarMotivos(motivos: List<String>, segundosParaNoSePresento: Int?) {
-        // "El pasajero no se presentó" se habilita 5 min después de marcar Llegué (la API también lo revisa)
+        val vistaDialogo = layoutInflater.inflate(R.layout.dialog_cancelar_viaje, null)
+        val rgMotivos: RadioGroup = vistaDialogo.findViewById(R.id.rg_motivos)
+        val etComentario: EditText = vistaDialogo.findViewById(R.id.et_comentario)
+        tvErrorCancelar = vistaDialogo.findViewById(R.id.tv_error_cancelar)
+
+        // "El pasajero no se presentó" se habilita 5 min después de marcar Llegué (solo lo revisa la app)
         val bloqueado = segundosParaNoSePresento == null || segundosParaNoSePresento > 0
         val ayuda = if (segundosParaNoSePresento == null) getString(R.string.no_se_presento_antes)
-        else getString(R.string.no_se_presento_espera, clsFormato.cronometro(segundosParaNoSePresento))
-        hojaMotivos = clsHojaMotivos(
-            this, getString(R.string.cancelar_viaje), motivos,
-            alConfirmar = { motivo, comentario -> presenter.cancelar(motivo, comentario) },
-            motivoBloqueado = if (bloqueado) ViajeConductorPresenter.NO_SE_PRESENTO else null,
-            ayudaBloqueado = ayuda
-        ).also { it.mostrar() }
+        else getString(R.string.no_se_presento_espera, clsFormatoConductor.cronometro(segundosParaNoSePresento))
+        for (motivo in motivos) {
+            val opcion = RadioButton(this)
+            opcion.id = View.generateViewId()
+            if (motivo == ViajeConductorPresenter.NO_SE_PRESENTO && bloqueado) {
+                opcion.text = "$motivo\n$ayuda"
+                opcion.isEnabled = false
+            } else {
+                opcion.text = motivo
+            }
+            opcion.tag = motivo
+            rgMotivos.addView(opcion)
+        }
+
+        val d = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.cancelar_viaje))
+            .setView(vistaDialogo)
+            .setPositiveButton("Sí, cancelar", null)
+            .setNegativeButton("No, regresar", null)
+            .create()
+        d.setOnShowListener {
+            d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val elegido: RadioButton? = vistaDialogo.findViewById(rgMotivos.checkedRadioButtonId)
+                presenter.cancelar(elegido?.tag as String?, etComentario.text.toString())
+            }
+        }
+        dialogoCancelar = d
+        d.show()
     }
 
-    override fun mostrarErroresCancelar(errores: Map<String, String>) {
-        hojaMotivos?.mostrarErrores(errores)
+    override fun mostrarErrorCancelar(mensaje: String) {
+        val error = tvErrorCancelar
+        if (error != null && dialogoCancelar?.isShowing == true) {
+            error.text = mensaje
+            error.visibility = View.VISIBLE
+        } else {
+            mostrarError(mensaje)
+        }
     }
 
-    override fun mostrarCargandoCancelar(mostrar: Boolean) {
-        hojaMotivos?.mostrarCargando(mostrar)
+    override fun mostrarCargandoCancelar(cargando: Boolean) {
+        val boton = dialogoCancelar?.getButton(AlertDialog.BUTTON_POSITIVE) ?: return
+        boton.isEnabled = !cargando
+        boton.text = if (cargando) "Cancelando…" else "Sí, cancelar"
     }
 
     override fun cancelasteViaje(mensaje: String) {
-        hojaMotivos?.cerrar()
-        irA(Destino.InicioConductor, mensaje)
+        dialogoCancelar?.dismiss()
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+        irAlInicioConductor()
     }
 
     override fun viajeCancelado(mensaje: String) {
-        hojaMotivos?.cerrar()
-        mostrarHoja(
-            getString(R.string.cancelado_pasajero_titulo), getString(R.string.sigues_disponible), getString(R.string.entendido),
-            icono = R.drawable.ic_info, cancelable = false, alPrincipal = { irA(Destino.InicioConductor) }
-        )
+        dialogoCancelar?.dismiss()
+        mostrarDialogo(
+            getString(R.string.cancelado_pasajero_titulo), getString(R.string.sigues_disponible),
+            getString(R.string.entendido), cancelable = false
+        ) { irAlInicioConductor() }
     }
 
     override fun mostrarSinConexion(sinConexion: Boolean) {
-        if (sinConexion) mostrarAviso(getString(R.string.sin_conexion_reintentando), TipoAviso.ERROR) else ocultarAviso()
+        tvBanner.setText(R.string.sin_conexion_reintentando)
+        banner.visibility = if (sinConexion) View.VISIBLE else View.GONE
     }
 
-    override fun mostrarCargando(mostrar: Boolean) {
-        super.mostrarCargando(mostrar)
-        btnPrincipal.isEnabled = !mostrar
+    override fun mostrarCargando(cargando: Boolean) {
+        pbCargando.visibility = if (cargando) View.VISIBLE else View.GONE
+        btnPrincipal.isEnabled = !cargando
+    }
+
+    override fun mostrarError(mensaje: String) {
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+    }
+
+    override fun sesionExpirada() {
+        clsNavegacion.irALogin(this)
+    }
+
+
+    private fun mostrarDialogo(
+        titulo: String, mensaje: String, textoPrincipal: String,
+        textoSecundario: String? = null, cancelable: Boolean = true, alPrincipal: () -> Unit
+    ) {
+        if (isFinishing || isDestroyed) return
+        dialogo?.dismiss()
+        val constructor = AlertDialog.Builder(this)
+            .setTitle(titulo)
+            .setMessage(mensaje)
+            .setCancelable(cancelable)
+            .setPositiveButton(textoPrincipal) { _, _ -> alPrincipal() }
+        if (textoSecundario != null) constructor.setNegativeButton(textoSecundario, null)
+        dialogo = constructor.show()
+    }
+
+    private fun irAlInicioConductor() {
+        val intent = Intent(this, ActivityInicioConductor::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        startActivity(intent)
+        finish()
     }
 
     override fun onDestroy() {
-        hojaMotivos?.cerrar()
+        dialogo?.dismiss()
+        dialogoCancelar?.dismiss()
         reloj.removeCallbacksAndMessages(null)
-        presenter.destruir()
+        if (token.isNotEmpty()) {
+            presenter.destruir()
+            detenerGps()
+        }
         super.onDestroy()
     }
 }

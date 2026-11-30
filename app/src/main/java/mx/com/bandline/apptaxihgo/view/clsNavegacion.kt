@@ -61,6 +61,23 @@ object clsNavegacion {
         intent.putExtra(EXTRA_DESTINO_LNG, destinoLng)
         return abrir(activity, CONFIRMAR_VIAJE, intent)
     }
+    const val MIS_DOCUMENTOS = PAQUETE + "ActivityMisDocumentos"
+
+    fun abrirMisDocumentos(activity: Activity) {
+        if (abrir(activity, MIS_DOCUMENTOS, Intent(), false)) return
+        val web = mx.com.bandline.apptaxihgo.BuildConfig.WEB_URL
+        if (web.isNotEmpty()) {
+            try {
+                activity.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(web + "conductor/panel.php")))
+                Toast.makeText(activity, "Tus documentos se administran en la web de TaxiH-GO!.", Toast.LENGTH_LONG).show()
+                return
+            } catch (e: ActivityNotFoundException) {
+
+            }
+        }
+        Toast.makeText(activity, "Por ahora tus documentos se administran desde la web de TaxiH-GO!.", Toast.LENGTH_LONG).show()
+    }
+
     fun irAlInicio(activity: Activity) {
         val intent = Intent()
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -87,7 +104,6 @@ object clsNavegacion {
     
 
 
-// Abre pantallas de otros módulos por su nombre. Si esa pantalla todavía no está en la app, regresa false y no se cierra.
     const val MI_VIAJE = "mx.com.bandline.apptaxihgo.view.ActivityMiViaje" //Activityviajepasajero
     const val MIS_VIAJES = "mx.com.bandline.apptaxihgo.view.ActivityMisViajes"
     const val EXTRA_FOLIO = "FOLIO"
