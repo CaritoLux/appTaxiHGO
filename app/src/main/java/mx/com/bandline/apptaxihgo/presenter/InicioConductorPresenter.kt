@@ -1,28 +1,37 @@
 package mx.com.bandline.apptaxihgo.presenter
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import mx.com.bandline.apptaxihgo.model.ConductorModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import mx.com.bandline.apptaxihgo.model.dataOferta
-import mx.com.bandline.apptaxihgo.model.clsParametrosApp
-import mx.com.bandline.apptaxihgo.model.Resultado
 import kotlin.coroutines.CoroutineContext
 
 /**
  * Inicio del conductor (Módulo 4).
- * Disponible: manda su GPS cada 5 s (api_conductor.php?accion=ubicacion) y consulta api_conductor.php?accion=ofertas cada 3 s.
+ * Disponible: manda su GPS cada 5 s (actualizar_ubicacion.php) y consulta obtener_ofertas.php cada 3 s.
  * Cuando llega una solicitud tiene 20 s para aceptar (si no responde 3 seguidas, la API lo desconecta).
  */
 class InicioConductorPresenter(
-    vista: InicioConductorContract.View,
-    private val modelo: InicioConductorContract.Model = ConductorModel(),
+    private val vista: InicioConductorContract.View,
+    private val modelo: InicioConductorContract.Model,
     contexto: CoroutineContext = Dispatchers.Main,
     private val reloj: () -> Long = { System.currentTimeMillis() }
-) : clsPresenterBase<InicioConductorContract.View>(vista, contexto), InicioConductorContract.Presenter {
+) {
 
     companion object {
         const val VENCIDA = "El tiempo para aceptar terminó."
         const val CANCELADA = "El pasajero canceló la solicitud."
+        const val SEGUNDOS_ENTRE_OFERTAS = 3
+        const val SEGUNDOS_ENTRE_UBICACIONES = 5
     }
+
+    private val alcance = CoroutineScope(SupervisorJob() + contexto)
+    private var consultaOfertas: Job? = null
 
     private var disponible = false
     private var oferta: dataOferta? = null
@@ -32,143 +41,213 @@ class InicioConductorPresenter(
     private var lng: Double? = null
     private var ultimoEnvio = 0L
 
-    override fun estaDisponible() = disponible
+    fun estaDisponible() = disponible
 
-    override fun cargarPanel() {
-        lanzar {
-            when (val r = modelo.panel()) {
-                is Resultado.Exito -> {
-                    val p = r.datos
-                    vista?.mostrarPanel(p)
-                    p.aviso?.let { vista?.mostrarAvisoConductor(it) }
-                    val activo = p.viajeActivo
-                    if (activo != null) {
-                        vista?.irAViaje(activo)
-                        return@lanzar
-                    }
-                    cambiarDisponibilidad(p.disponibilidad == "DISPONIBLE")
+    fun cargarPanel() {
+        alcance.launch {
+            try {
+                val r = modelo.panel()
+                val p = r.datos
+                if (!r.exito || p == null) {
+                    if (modelo.ultimoCodigo == 401) vista.sesionExpirada() else vista.mostrarError(r.mensaje)
+                    return@launch
                 }
-                is Resultado.Error -> manejarError(r)
+                vista.mostrarPanel(p)
+                p.aviso?.let { vista.mostrarAvisoConductor(it) }
+                if (p.estadoRevision.isNotEmpty() && p.estadoRevision != "APROBADO") {
+                    vista.cuentaNoAprobada(p.estadoRevision)
+                    return@launch
+                }
+                val activo = p.viajeActivo
+                if (activo != null) {
+                    vista.irAViaje(activo)
+                    return@launch
+                }
+                cambiarDisponibilidad(p.disponibilidad == "DISPONIBLE")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                vista.mostrarError("Error de conexión: " + e.localizedMessage)
             }
         }
     }
 
     private fun cambiarDisponibilidad(nueva: Boolean) {
         disponible = nueva
-        vista?.mostrarDisponibilidad(nueva)
+        vista.mostrarDisponibilidad(nueva)
         if (nueva) {
-            val cada = clsParametrosApp.actuales.intervaloConsultaS.coerceAtLeast(2) * 1000L
-            repetir("ofertas", cada) { consultarOfertas() }
+            iniciarConsultaOfertas()
         } else {
-            detener("ofertas")
+            detenerConsultaOfertas()
             if (oferta != null) {
                 oferta = null
-                vista?.ofertaTerminada(null)
+                vista.ofertaTerminada(null)
             }
         }
     }
 
-    override fun conectar(lat: Double?, lng: Double?) {
-        if (lat != null && lng != null) { this.lat = lat; this.lng = lng }
-        lanzar {
-            vista?.mostrarCargando(true)
-            val r = modelo.disponibilidad(true, this@InicioConductorPresenter.lat, this@InicioConductorPresenter.lng)
-            vista?.mostrarCargando(false)
-            when (r) {
-                is Resultado.Exito -> {
-                    ultimoEnvio = reloj()
-                    cambiarDisponibilidad(true)
+    private fun iniciarConsultaOfertas() {
+        detenerConsultaOfertas()
+        consultaOfertas = alcance.launch {
+            var seguir = true
+            while (seguir) {
+                seguir = consultarOfertas()
+                if (seguir) delay(SEGUNDOS_ENTRE_OFERTAS * 1000L)
+            }
+        }
+    }
+
+    private fun detenerConsultaOfertas() {
+        consultaOfertas?.cancel()
+        consultaOfertas = null
+    }
+
+    fun conectar(lat: Double?, lng: Double?) {
+        if (lat != null && lng != null) {
+            this.lat = lat
+            this.lng = lng
+        }
+        alcance.launch {
+            try {
+                vista.mostrarCargando(true)
+                val r = modelo.disponibilidad(true, this@InicioConductorPresenter.lat, this@InicioConductorPresenter.lng)
+                vista.mostrarCargando(false)
+                val codigo = modelo.ultimoCodigo
+                when {
+                    r.exito -> {
+                        ultimoEnvio = reloj()
+                        cambiarDisponibilidad(true)
+                    }
+                    codigo == 401 -> vista.sesionExpirada()
+                    codigo == 422 -> vista.ubicacionNecesaria(r.mensaje)
+                    codigo == 409 && r.mensaje.contains("venc") -> vista.documentosVencidos(r.mensaje)
+                    codigo == 409 -> cargarPanel() // ya tiene un viaje en curso
+                    else -> vista.mostrarError(r.mensaje)
                 }
-                is Resultado.Error -> when {
-                    r.sesionExpirada -> manejarError(r)
-                    r.http == 422 -> vista?.ubicacionNecesaria(r.mensaje)
-                    r.http == 409 && r.mensaje.contains("venc") -> vista?.documentosVencidos(r.mensaje)
-                    r.http == 409 -> cargarPanel() // ya tiene un viaje en curso
-                    else -> vista?.mostrarError(r.mensaje)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                vista.mostrarCargando(false)
+                vista.mostrarError("Error de conexión: " + e.localizedMessage)
+            }
+        }
+    }
+
+    fun desconectar() {
+        alcance.launch {
+            try {
+                vista.mostrarCargando(true)
+                val r = modelo.disponibilidad(false, null, null)
+                vista.mostrarCargando(false)
+                when {
+                    r.exito -> cambiarDisponibilidad(false)
+                    modelo.ultimoCodigo == 401 -> vista.sesionExpirada()
+                    else -> vista.mostrarError(r.mensaje)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                vista.mostrarCargando(false)
+                vista.mostrarError("Error de conexión: " + e.localizedMessage)
             }
         }
     }
 
-    override fun desconectar() {
-        lanzar {
-            vista?.mostrarCargando(true)
-            val r = modelo.disponibilidad(false, null, null)
-            vista?.mostrarCargando(false)
-            when (r) {
-                is Resultado.Exito -> cambiarDisponibilidad(false)
-                is Resultado.Error -> manejarError(r)
-            }
-        }
-    }
-
-    /** Cada lectura del GPS: se guarda y se manda a la API como máximo cada intervalo_ubicacion_s. */
-    override fun ubicacionNueva(lat: Double, lng: Double) {
+    fun ubicacionNueva(lat: Double, lng: Double) {
         this.lat = lat
         this.lng = lng
-        val cada = clsParametrosApp.actuales.intervaloUbicacionS.coerceAtLeast(3) * 1000L
-        if (!disponible || reloj() - ultimoEnvio < cada) return
+        if (!disponible || reloj() - ultimoEnvio < SEGUNDOS_ENTRE_UBICACIONES * 1000L) return
         ultimoEnvio = reloj()
-        lanzar {
-            val r = modelo.enviarUbicacion(lat, lng)
-            if (r is Resultado.Exito && r.datos.disponibilidad == "DESCONECTADO" && disponible) cambiarDisponibilidad(false)
+        alcance.launch {
+            try {
+                val r = modelo.enviarUbicacion(lat, lng)
+                if (r.exito && r.datos?.disponibilidad == "DESCONECTADO" && disponible) cambiarDisponibilidad(false)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Sin red: la siguiente lectura lo vuelve a intentar
+            }
         }
     }
 
     private suspend fun consultarOfertas(): Boolean {
-        return when (val r = modelo.ofertas()) {
-            is Resultado.Exito -> {
-                val d = r.datos
-                d.aviso?.let { vista?.mostrarAvisoConductor(it) }
-                val activo = d.viajeActivo
-                when {
-                    activo != null -> { vista?.irAViaje(activo); false }
-                    d.disponibilidad != "DISPONIBLE" -> { cambiarDisponibilidad(false); false }
-                    else -> {
-                        val nueva = d.oferta
-                        val actual = oferta
-                        if (nueva != null && nueva.idOferta != actual?.idOferta) {
-                            oferta = nueva
-                            venceOferta = reloj() + nueva.segundosRestantes * 1000L
-                            vista?.mostrarOferta(nueva)
-                        } else if (nueva == null && actual != null && !respondiendo) {
-                            oferta = null
-                            vista?.ofertaTerminada(if (reloj() >= venceOferta) VENCIDA else CANCELADA)
-                        }
-                        true
-                    }
+        try {
+            val r = modelo.ofertas()
+            val d = r.datos
+            if (!r.exito || d == null) {
+                if (modelo.ultimoCodigo == 401) {
+                    vista.sesionExpirada()
+                    return false
                 }
+                return true
             }
-            is Resultado.Error -> {
-                if (r.sesionExpirada) { manejarError(r); false } else true
+            d.aviso?.let { vista.mostrarAvisoConductor(it) }
+            val activo = d.viajeActivo
+            if (activo != null) {
+                vista.irAViaje(activo)
+                return false
             }
+            if (d.disponibilidad != "DISPONIBLE") {
+                cambiarDisponibilidad(false)
+                return false
+            }
+            val nueva = d.oferta
+            val actual = oferta
+            if (nueva != null && nueva.idOferta != actual?.idOferta) {
+                oferta = nueva
+                venceOferta = reloj() + nueva.segundosRestantes * 1000L
+                vista.mostrarOferta(nueva)
+            } else if (nueva == null && actual != null && !respondiendo) {
+                oferta = null
+                vista.ofertaTerminada(if (reloj() >= venceOferta) VENCIDA else CANCELADA)
+            }
+            return true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return true
         }
     }
 
-    override fun responder(aceptar: Boolean) {
+    fun responder(aceptar: Boolean) {
         val actual = oferta ?: return
+        if (respondiendo) return
         respondiendo = true
-        lanzar {
-            vista?.mostrarCargando(true)
-            val r = modelo.responderOferta(actual.idOferta, aceptar)
-            vista?.mostrarCargando(false)
-            respondiendo = false
-            oferta = null
-            when (r) {
-                is Resultado.Exito -> {
-                    val viaje = r.datos
-                    if (aceptar && viaje != null) vista?.irAViaje(viaje.idViaje) else vista?.ofertaTerminada(null)
+        alcance.launch {
+            try {
+                vista.mostrarCargando(true)
+                val r = modelo.responderOferta(actual.idOferta, aceptar)
+                vista.mostrarCargando(false)
+                oferta = null
+                val viaje = r.datos
+                when {
+                    r.exito && aceptar && viaje != null -> vista.irAViaje(viaje.idViaje)
+                    r.exito -> vista.ofertaTerminada(null)
+                    modelo.ultimoCodigo == 401 -> vista.sesionExpirada()
+                    else -> vista.ofertaTerminada(r.mensaje)
                 }
-                is Resultado.Error -> if (r.sesionExpirada) manejarError(r) else vista?.ofertaTerminada(r.mensaje)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                vista.mostrarCargando(false)
+                oferta = null
+                vista.ofertaTerminada("Error de conexión: " + e.localizedMessage)
+            } finally {
+                respondiendo = false
             }
         }
     }
 
-    override fun ofertaVencida() {
+    fun ofertaVencida() {
         if (oferta == null || respondiendo) return
         oferta = null
-        vista?.ofertaTerminada(VENCIDA)
+        vista.ofertaTerminada(VENCIDA)
     }
 
-    override fun pausar() = detenerTodo()
+    fun pausar() = detenerConsultaOfertas()
+
+    fun destruir() {
+        detenerConsultaOfertas()
+        alcance.cancel()
+    }
 }
