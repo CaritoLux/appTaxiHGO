@@ -32,6 +32,14 @@ class RegistroPresenter(private val vista: ActivityRegistro) {
             vista.mostrarErrorTelefono("Debe tener 10 dígitos.")
             esValido = false
         }
+        if (datos.calle.isBlank()) {
+            vista.mostrarErrorCalle("Ingresa tu calle.")
+            esValido = false
+        }
+        if (datos.colonia.isBlank()) {
+            vista.mostrarErrorColonia("Ingresa tu colonia.")
+            esValido = false
+        }
         if (datos.correo.isBlank() || !datos.correo.contains("@")) {
             vista.mostrarErrorCorreo("Ingresa un correo válido.")
             esValido = false

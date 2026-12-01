@@ -4,7 +4,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitCliente {
-    const val BASE_URL = mx.com.bandline.apptaxihgo.BuildConfig.API_URL
+    const val BASE_URL = "https://bandline.com.mx/taxihgo/taxihgo_api/"
 
     val apiService: ApiService by lazy {
         Retrofit.Builder()

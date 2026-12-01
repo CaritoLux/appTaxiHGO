@@ -9,9 +9,10 @@ data class dataRegistro(
     @SerializedName("apellido_paterno") val apellidoPaterno: String,
     @SerializedName("apellido_materno") val apellidoMaterno: String,
     @SerializedName("telefono") val telefono: String,
+    @SerializedName("calle") val calle: String,
+    @SerializedName("colonia") val colonia: String,
     @SerializedName("correo") val correo: String,
     @SerializedName("contrasena") val contrasena: String,
     @SerializedName("confirmar_contrasena") val confirmarContrasena: String,
     @SerializedName("acepta_aviso") val aceptaAviso: Boolean
 )
-
