@@ -45,7 +45,6 @@
             android:name=".view.ActivityRegistro"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".view.ActivityRecuperar"
             android:exported="false"

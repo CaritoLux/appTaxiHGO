@@ -64,18 +64,31 @@ object clsNavegacion {
     const val MIS_DOCUMENTOS = PAQUETE + "ActivityMisDocumentos"
 
     fun abrirMisDocumentos(activity: Activity) {
-        if (abrir(activity, MIS_DOCUMENTOS, Intent(), false)) return
-        val web = mx.com.bandline.apptaxihgo.BuildConfig.WEB_URL
+        if (abrir(activity, nombreClase = MIS_DOCUMENTOS, Intent(), avisar = false)) return
+        val web = "https://bandline.com.mx/webtaxihgo/"
         if (web.isNotEmpty()) {
             try {
-                activity.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(web + "conductor/panel.php")))
-                Toast.makeText(activity, "Tus documentos se administran en la web de TaxiH-GO!.", Toast.LENGTH_LONG).show()
+                val baseUrl = if (web.endsWith("/")) web else "$web/"
+                activity.startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse("${baseUrl}conductor/panel.php")
+                    )
+                )
+                Toast.makeText(
+                    activity,
+                    "Tus documentos se administran en la web de TaxiH-GO!.",
+                    Toast.LENGTH_LONG
+                ).show()
                 return
             } catch (e: ActivityNotFoundException) {
-
             }
         }
-        Toast.makeText(activity, "Por ahora tus documentos se administran desde la web de TaxiH-GO!.", Toast.LENGTH_LONG).show()
+        Toast.makeText(
+            activity,
+            "Por ahora tus documentos se administran desde la web de TaxiH-GO!.",
+            Toast.LENGTH_LONG
+        ).show()
     }
 
     fun irAlInicio(activity: Activity) {

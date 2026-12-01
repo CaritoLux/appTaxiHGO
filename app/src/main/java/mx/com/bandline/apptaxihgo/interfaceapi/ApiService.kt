@@ -8,7 +8,7 @@ import mx.com.bandline.apptaxihgo.model.dataCotizacion
 import mx.com.bandline.apptaxihgo.model.dataCuentaCreada
 import mx.com.bandline.apptaxihgo.model.dataLogin
 import mx.com.bandline.apptaxihgo.model.dataPedirViaje
-import mx.com.bandline.apptaxihgo.model.dataPerfil
+import mx.com.bandline.apptaxihgo.model.dataCuenta
 import mx.com.bandline.apptaxihgo.model.dataPhotonRespuesta
 import mx.com.bandline.apptaxihgo.model.dataRegistro
 import mx.com.bandline.apptaxihgo.model.dataRespuesta
@@ -32,7 +32,7 @@ interface ApiService {
     suspend fun iniciarSesion(@Body datos: dataLogin): Response<dataRespuesta<dataSesionIniciada>>
 
     @GET("obtener_perfil.php")
-    suspend fun perfil(@Header("Authorization") token: String): Response<dataRespuesta<dataPerfil>>
+    suspend fun perfil(@Header("Authorization") token: String): Response<dataRespuesta<dataCuenta>>
 
     @POST("solicitar_codigo.php")
     suspend fun solicitarCodigo(@Body datos: Map<String, String>): Response<dataRespuesta<Any>>

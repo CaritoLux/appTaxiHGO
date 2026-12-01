@@ -290,7 +290,7 @@ class ActivityInicioConductor : AppCompatActivity(), InicioConductorContract.Vie
             val lng = (lngs.min() + lngs.max()) / 2
             puntos + listOf(lat - 0.0025 to lng - 0.0025, lat + 0.0025 to lng + 0.0025)
         }
-        hoja.post { mapa.encuadrar(area, hoja.height + (24 * resources.displayMetrics.density).toInt()) }
+        hoja.post { mapa.encuadrar(puntos = area) }
     }
 
     override fun ofertaTerminada(mensaje: String?) {
