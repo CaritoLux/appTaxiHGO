@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "913153166132",
+    "project_id": "taxih-go",
+    "storage_bucket": "taxih-go.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:913153166132:android:ecdfc737a1a5518fb9f361",
+        "android_client_info": {
+          "package_name": "com.bandline.apptaxihgo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6SYFHiLIJ1g8zWE8xlT1dxiWtkPaNcGE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:913153166132:android:340fb308b42e3c26b9f361",
+        "android_client_info": {
+          "package_name": "mx.com.bandline.apptaxihgo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6SYFHiLIJ1g8zWE8xlT1dxiWtkPaNcGE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -17,10 +17,7 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-/**
- * Módulo 4 · Conductor en servicio. Un archivo PHP por acción.
- * El token va en cada llamada ("Bearer <token>"), igual que en ApiService (módulos 1, 3 y 5).
- */
+
 interface ApiConductor {
     @GET("obtener_panel_conductor.php")
     suspend fun panel(@Header("Authorization") token: String): Response<dataRespuesta<dataPanelConductor>>
@@ -34,7 +31,6 @@ interface ApiConductor {
     @GET("obtener_ofertas.php")
     suspend fun ofertas(@Header("Authorization") token: String): Response<dataRespuesta<dataOfertas>>
 
-    /** ACEPTAR devuelve el viaje; RECHAZAR devuelve datos = null. */
     @POST("responder_oferta.php")
     suspend fun responderOferta(@Header("Authorization") token: String, @Body peticion: dataRespuestaOferta): Response<dataRespuesta<dataViaje>>
 
