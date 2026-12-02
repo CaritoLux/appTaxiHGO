@@ -43,13 +43,11 @@ class ActivityCuenta : AppCompatActivity() {
         btnCambiarContrasena = findViewById(R.id.btn_cambiar_contrasena)
         btnCerrarSesion = findViewById(R.id.btn_cerrar_sesion)
 
-        // Leer el token guardado al iniciar sesión y pedir los datos a obtener_perfil.php
         val prefs = getSharedPreferences("sesion_taxihgo", Context.MODE_PRIVATE)
         val token = prefs.getString("token", "") ?: ""
         presenter.cargarPerfil(token)
 
         btnCambiarContrasena.setOnClickListener {
-            // lo manda a la pantalla de recuperar contrasenia
             startActivity(Intent(this, ActivityRecuperar::class.java))
         }
 
@@ -60,14 +58,21 @@ class ActivityCuenta : AppCompatActivity() {
     }
 
     fun mostrarPerfil(perfil: dataCuenta) {
-        tvNombreCompleto.text = "${perfil.nombre} ${perfil.apellidoPaterno}".trim()
+        val nombreCompleto = listOfNotNull(
+            perfil.nombre.trim(),
+            perfil.apellidoPaterno.trim(),
+            perfil.apellidoMaterno?.trim()
+        ).filter { it.isNotEmpty() }.joinToString(" ")
+
+        tvNombreCompleto.text = nombreCompleto
         tvCorreo.text = perfil.correo
         tvTelefono.text = perfil.telefono
-        tvDireccion.text = "${perfil.calle}, Col. ${perfil.colonia}"
-        tvCalificacion.text = "★ ${perfil.calificacion}"
 
-        val letra1 = perfil.nombre.firstOrNull()?.uppercaseChar() ?: 'U'
-        val letra2 = perfil.apellidoPaterno.firstOrNull()?.uppercaseChar() ?: 'S'
+        val cpTexto = if (perfil.codigoPostal.isNotBlank()) ", C.P. ${perfil.codigoPostal}" else ""
+        tvDireccion.text = "${perfil.calle}, Col. ${perfil.colonia}$cpTexto"
+
+        val letra1 = perfil.nombre.trim().firstOrNull()?.uppercaseChar() ?: 'U'
+        val letra2 = perfil.apellidoPaterno.trim().firstOrNull()?.uppercaseChar() ?: 'S'
         tvIniciales.text = "$letra1$letra2"
 
         if (perfil.rol == "CONDUCTOR") {

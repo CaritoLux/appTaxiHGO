@@ -23,8 +23,9 @@ class ActivityRegistro : AppCompatActivity() {
     private lateinit var tilPaterno: TextInputLayout
     private lateinit var tilMaterno: TextInputLayout
     private lateinit var tilTelefono: TextInputLayout
-    private lateinit var tilCalle: TextInputLayout
+    private lateinit var tilCodigoPostal: TextInputLayout
     private lateinit var tilColonia: TextInputLayout
+    private lateinit var tilCalle: TextInputLayout
     private lateinit var tilCorreo: TextInputLayout
     private lateinit var tilContrasena: TextInputLayout
     private lateinit var tilConfirmar: TextInputLayout
@@ -46,8 +47,9 @@ class ActivityRegistro : AppCompatActivity() {
         tilPaterno = findViewById(R.id.til_apellido_paterno)
         tilMaterno = findViewById(R.id.til_apellido_materno)
         tilTelefono = findViewById(R.id.til_telefono)
-        tilCalle = findViewById(R.id.til_calle)
+        tilCodigoPostal = findViewById(R.id.til_codigo_postal)
         tilColonia = findViewById(R.id.til_colonia)
+        tilCalle = findViewById(R.id.til_calle)
         tilCorreo = findViewById(R.id.til_correo)
         tilContrasena = findViewById(R.id.til_contrasena)
         tilConfirmar = findViewById(R.id.til_confirmar_contrasena)
@@ -78,8 +80,9 @@ class ActivityRegistro : AppCompatActivity() {
                 apellidoPaterno = tilPaterno.editText?.text.toString().trim(),
                 apellidoMaterno = tilMaterno.editText?.text.toString().trim(),
                 telefono = tilTelefono.editText?.text.toString().trim(),
-                calle = tilCalle.editText?.text.toString().trim(),
+                codigoPostal = tilCodigoPostal.editText?.text.toString().trim(),
                 colonia = tilColonia.editText?.text.toString().trim(),
+                calle = tilCalle.editText?.text.toString().trim(),
                 correo = tilCorreo.editText?.text.toString().trim(),
                 contrasena = tilContrasena.editText?.text.toString(),
                 confirmarContrasena = tilConfirmar.editText?.text.toString(),
@@ -138,8 +141,9 @@ class ActivityRegistro : AppCompatActivity() {
         tilNombre.error = null
         tilPaterno.error = null
         tilTelefono.error = null
-        tilCalle.error = null
+        tilCodigoPostal.error = null
         tilColonia.error = null
+        tilCalle.error = null
         tilCorreo.error = null
         tilContrasena.error = null
         tilConfirmar.error = null
@@ -148,8 +152,9 @@ class ActivityRegistro : AppCompatActivity() {
     fun mostrarErrorNombre(msj: String) { tilNombre.error = msj }
     fun mostrarErrorPaterno(msj: String) { tilPaterno.error = msj }
     fun mostrarErrorTelefono(msj: String) { tilTelefono.error = msj }
-    fun mostrarErrorCalle(msj: String) { tilCalle.error = msj }
+    fun mostrarErrorCodigoPostal(msj: String) { tilCodigoPostal.error = msj }
     fun mostrarErrorColonia(msj: String) { tilColonia.error = msj }
+    fun mostrarErrorCalle(msj: String) { tilCalle.error = msj }
     fun mostrarErrorCorreo(msj: String) { tilCorreo.error = msj }
     fun mostrarErrorContrasena(msj: String) { tilContrasena.error = msj }
     fun mostrarErrorConfirmar(msj: String) { tilConfirmar.error = msj }

@@ -1,6 +1,7 @@
 package mx.com.bandline.apptaxihgo.model
 
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import mx.com.bandline.apptaxihgo.interfaceapi.RetrofitCliente
 
 class CuentaModel {
@@ -15,7 +16,8 @@ class CuentaModel {
         val errorJson = response.errorBody()?.string()
         if (!errorJson.isNullOrEmpty()) {
             return try {
-                Gson().fromJson(errorJson, dataRespuesta::class.java) as dataRespuesta<dataCuenta>
+                val tipo = object : TypeToken<dataRespuesta<dataCuenta>>() {}.type
+                Gson().fromJson(errorJson, tipo)
             } catch (e: Exception) {
                 dataRespuesta(exito = false, mensaje = "Error al leer respuesta del servidor")
             }
