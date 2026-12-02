@@ -11,6 +11,7 @@ data class dataCuenta(
     @SerializedName("telefono") val telefono: String = "",
     @SerializedName("calle") val calle: String = "",
     @SerializedName("colonia") val colonia: String = "",
+    @SerializedName("codigo_postal") val codigoPostal: String = "",
     @SerializedName("correo") val correo: String = "",
     @SerializedName("calificacion") val calificacion: Double = 5.0
 )

@@ -9,6 +9,7 @@ data class dataRegistro(
     @SerializedName("apellido_paterno") val apellidoPaterno: String,
     @SerializedName("apellido_materno") val apellidoMaterno: String,
     @SerializedName("telefono") val telefono: String,
+    @SerializedName("codigo_postal") val codigoPostal: String,
     @SerializedName("calle") val calle: String,
     @SerializedName("colonia") val colonia: String,
     @SerializedName("correo") val correo: String,

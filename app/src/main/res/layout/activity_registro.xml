@@ -267,12 +267,13 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Teléfono -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="4dp"
-                android:text="Teléfono celular"
+                android:text="Teléfono celular (10 dígitos)"
                 android:textColor="#111111"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -293,13 +294,14 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="7711234567"
+                    android:hint="7710000000"
                     android:inputType="phone"
                     android:maxLength="10"
                     android:textColor="#111111"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Código Postal y Colonia -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -318,13 +320,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Calle y número"
+                        android:text="Código Postal"
                         android:textColor="#111111"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/til_calle"
+                        android:id="@+id/til_codigo_postal"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -339,8 +341,9 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Ej. Av. Juárez 15"
-                            android:inputType="textPostalAddress"
+                            android:hint="Ej. 43000"
+                            android:inputType="number"
+                            android:maxLength="5"
                             android:textColor="#111111"
                             android:textColorHint="#888888" />
                     </com.google.android.material.textfield.TextInputLayout>
@@ -386,6 +389,40 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Calle y Número -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="4dp"
+                android:text="Calle y número"
+                android:textColor="#111111"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_calle"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:boxBackgroundColor="#F5F5F5"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeColor="#111111"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Ej. Av. Juárez 15"
+                    android:inputType="textPostalAddress"
+                    android:textColor="#111111"
+                    android:textColorHint="#888888" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Correo y contraseñas -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -441,12 +478,14 @@
                 app:boxStrokeColor="#111111"
                 app:endIconMode="password_toggle"
                 app:endIconTint="#666666"
+                app:helperText="De 8 a 20 caracteres, con mayúscula, minúscula, número y símbolo."
+                app:helperTextTextColor="#666666"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="••••••••"
+                    android:hint="Escribe tu contraseña"
                     android:inputType="textPassword"
                     android:textColor="#111111"
                     android:textColorHint="#888888" />
@@ -480,7 +519,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="••••••••"
+                    android:hint="Repítela para confirmar"
                     android:inputType="textPassword"
                     android:textColor="#111111"
                     android:textColorHint="#888888" />
