@@ -18,12 +18,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_regresar"
-            style="@style/Widget.Material3.Button.IconButton"
+            style="@style/Widget.TaxiHGO.Boton.Regresar"
             android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/regresar"
-            app:icon="@drawable/ic_regresar"
-            app:iconTint="@color/tinta" />
+            android:layout_height="48dp" />
 
         <TextView
             android:layout_width="0dp"

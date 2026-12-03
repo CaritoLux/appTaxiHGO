@@ -104,6 +104,7 @@
     <string name="reporte_enviado">Reporte enviado</string>
     <string name="viaje_folio_fecha">Viaje %1$s · %2$s</string>
     <string name="regresar">Regresar</string>
+    <string name="url_aviso_privacidad" translatable="false">https://bandline.com.mx/webtaxihgo/politicas.php</string>
 
     <!-- Mis documentos (C01 a C06) -->
     <string name="mis_documentos">Mis documentos</string>
@@ -149,10 +150,11 @@
     <string name="viaje_activo_ver">Toca para ver tu viaje</string>
     <!-- Conductor: aviso a pantalla completa cuando el pasajero cancela -->
     <string name="cancelado_aviso_titulo">Viaje cancelado</string>
-    <string name="cancelado_aviso_mensaje">El pasajero canceló el viaje. No vayas al punto de recogida.</string>
+    <string name="cancelado_aviso_mensaje">El pasajero canceló el viaje.</string>
     <string name="cancelado_aviso_motivo">Motivo: %1$s</string>
     <string name="cancelado_aviso_disponible">Ya estás disponible para recibir otro viaje.</string>
     <string name="cancelado_aviso_boton">Volver al inicio</string>
+    <string name="cancelado_aviso_boton_cuenta">Volver al inicio (%1$d)</string>
     <!-- Pasajero: confirmar la cancelación -->
     <string name="cancelar_pregunta_viaje">¿Seguro que quieres cancelar tu viaje?</string>
     <string name="cancelar_pregunta_solicitud">¿Seguro que quieres cancelar tu solicitud?</string>

@@ -26,6 +26,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doOnTextChanged
+import androidx.lifecycle.Lifecycle
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -50,6 +51,7 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View,
 
     companion object {
         private const val SEGUNDOS_ENTRE_LECTURAS_GPS = 4
+        private const val AVISO_CANCELADO_S = 5
     }
 
     private lateinit var presenter: ViajeConductorPresenter
@@ -83,6 +85,25 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View,
     private val tic = object : Runnable {
         override fun run() {
             mostrarEspera()
+            reloj.postDelayed(this, 1000)
+        }
+    }
+
+    // Aviso de viaje cancelado: se cierra solo para que el conductor no tenga que tocar el teléfono mientras maneja
+    private var segundosAviso = AVISO_CANCELADO_S
+    private val cuentaAviso = object : Runnable {
+        override fun run() {
+            if (isFinishing || isDestroyed) return
+            // Con la app en segundo plano (p. ej. en el navegador) la cuenta espera a que regrese
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                if (segundosAviso <= 0) {
+                    irAlInicioConductor()
+                    return
+                }
+                findViewById<MaterialButton>(R.id.btn_cancelado_inicio).text =
+                    getString(R.string.cancelado_aviso_boton_cuenta, segundosAviso)
+                segundosAviso--
+            }
             reloj.postDelayed(this, 1000)
         }
     }
@@ -507,6 +528,9 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View,
         aviso.visibility = View.VISIBLE
         aviso.animate().alpha(1f).setDuration(200).start()
         avisarConVibracionYSonido()
+        segundosAviso = AVISO_CANCELADO_S
+        reloj.removeCallbacks(cuentaAviso)
+        reloj.post(cuentaAviso)
     }
 
     private fun avisarConVibracionYSonido() {
@@ -563,6 +587,8 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View,
     }
 
     private fun irAlInicioConductor() {
+        if (isFinishing) return
+        reloj.removeCallbacks(cuentaAviso)
         val intent = Intent(this, ActivityInicioConductor::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         startActivity(intent)

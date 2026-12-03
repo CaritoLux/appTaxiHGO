@@ -1,8 +1,10 @@
 package mx.com.bandline.apptaxihgo.view
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -71,6 +73,15 @@ class ActivityRegistro : AppCompatActivity() {
 
         btnRegresar.setOnClickListener {
             finish()
+        }
+
+        // El aviso de privacidad vive en la web (politicas.php): se abre en el navegador
+        findViewById<MaterialButton>(R.id.btn_leer_aviso).setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.url_aviso_privacidad))))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(this, "No hay un navegador para abrir el aviso de privacidad.", Toast.LENGTH_LONG).show()
+            }
         }
 
         btnRegistrarme.setOnClickListener {

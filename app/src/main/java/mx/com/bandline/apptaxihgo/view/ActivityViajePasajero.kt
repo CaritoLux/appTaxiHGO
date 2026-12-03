@@ -186,6 +186,7 @@ class ActivityViajePasajero : AppCompatActivity(), EmergenciaPresenter.Vista {
                 grupoAcciones.visibility = View.VISIBLE
                 btnReportar.visibility = View.VISIBLE
                 grupoEmergencia.visibility = View.VISIBLE
+                mostrarCancelar("Cancelar viaje", v)
             }
             "SIN_CONDUCTOR" -> {
                 tvTitulo.text = "No hay taxis disponibles"
