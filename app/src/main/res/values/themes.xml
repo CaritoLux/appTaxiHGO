@@ -150,6 +150,27 @@
         <item name="android:insetBottom">0dp</item>
         <item name="cornerRadius">14dp</item>
     </style>
+    <!-- Botón circular de regresar: flecha gruesa sobre gris, 48dp (fácil de tocar) -->
+    <style name="Widget.TaxiHGO.Boton.Regresar" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:contentDescription">@string/regresar</item>
+        <item name="backgroundTint">@color/relleno</item>
+        <item name="icon">@drawable/ic_regresar</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconTint">@color/tinta</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="rippleColor">@color/relleno_2</item>
+    </style>
     <!-- Botón con borde gris (Compartir viaje, Reportar incidente, pestañas de Mis viajes) -->
     <style name="Widget.TaxiHGO.Boton.Contorno" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">52dp</item>
