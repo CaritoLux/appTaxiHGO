@@ -17,10 +17,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import mx.com.bandline.apptaxihgo.R
+import mx.com.bandline.apptaxihgo.model.clsUbicacion
 import mx.com.bandline.apptaxihgo.model.dataViaje
 import mx.com.bandline.apptaxihgo.presenter.EmergenciaPresenter
 import mx.com.bandline.apptaxihgo.presenter.ViajePasajeroPresenter
-class ActivityViajePasajero : AppCompatActivity(){
+class ActivityViajePasajero : AppCompatActivity(), EmergenciaPresenter.Vista {
 
     private lateinit var presenter: ViajePasajeroPresenter
     private lateinit var presenterEmergencia: EmergenciaPresenter
@@ -42,6 +43,8 @@ class ActivityViajePasajero : AppCompatActivity(){
     private lateinit var btnCompartir: MaterialButton
     private lateinit var btnReportar: MaterialButton
     private lateinit var grupoEmergencia: View
+    private lateinit var grupoPin: View
+    private lateinit var tvPin: TextView
     private lateinit var tvOrigen: TextView
     private lateinit var tvDestino: TextView
     private lateinit var tvTarifa: TextView
@@ -80,6 +83,8 @@ class ActivityViajePasajero : AppCompatActivity(){
         btnCompartir = findViewById(R.id.btn_compartir)
         btnReportar = findViewById(R.id.btn_reportar)
         grupoEmergencia = findViewById(R.id.grupo_emergencia)
+        grupoPin = findViewById(R.id.grupo_pin)
+        tvPin = findViewById(R.id.tv_pin)
         tvOrigen = findViewById(R.id.tv_origen)
         tvDestino = findViewById(R.id.tv_destino)
         tvTarifa = findViewById(R.id.tv_tarifa)
@@ -94,11 +99,10 @@ class ActivityViajePasajero : AppCompatActivity(){
         presenter = ViajePasajeroPresenter(this)
         presenterEmergencia = EmergenciaPresenter(this)
         botonEmergencia = BotonEmergencia(
-            this,
             findViewById(R.id.fondo_emergencia),
             findViewById(R.id.pb_emergencia),
             findViewById(R.id.tv_emergencia)
-        )
+        ) { enviarEmergencia() }
 
         btnPrincipal.setOnClickListener { accionPrincipal() }
         btnSecundario.setOnClickListener { accionSecundaria() }
@@ -142,6 +146,7 @@ class ActivityViajePasajero : AppCompatActivity(){
         grupoAcciones.visibility = View.GONE
         btnReportar.visibility = View.GONE
         grupoEmergencia.visibility = View.GONE
+        mostrarPin(v)
         btnPrincipal.visibility = View.GONE
         btnSecundario.visibility = View.GONE
         estiloSecundario(true)
@@ -256,7 +261,7 @@ class ActivityViajePasajero : AppCompatActivity(){
 
     fun irACalificar(v: dataViaje) {
         // Calificar es del Módulo 3. Si todavía no está, se queda el resumen del viaje terminado.
-        if (clsNavegacion.irACalificar(this, v.idViaje)) {
+        if (clsNavegacion.irACalificar(this, v.idViaje, alTerminar = true)) {
             finish()
         } else {
             mostrarViaje(v)
@@ -272,7 +277,7 @@ class ActivityViajePasajero : AppCompatActivity(){
             finish()
         }
     }
-    fun sesionExpirada() {
+    override fun sesionExpirada() {
         clsNavegacion.irALogin(this)
     }
     fun mostrarError(mensaje: String) {
@@ -356,9 +361,20 @@ class ActivityViajePasajero : AppCompatActivity(){
             botonEmergencia.reiniciar()
             return
         }
-        presenterEmergencia.enviar(token, v.idViaje)
+        presenterEmergencia.enviar(token, v.idViaje) {
+            clsUbicacion.obtener(this)?.let { it.latitude to it.longitude }
+        }
     }
-    fun alertaEnviada(mensaje: String, folio: String) {
+    // PIN de abordaje: visible mientras el taxi va en camino o ya llegó (el servidor lo manda solo en esos estados)
+    private fun mostrarPin(v: dataViaje) {
+        val pin = v.pinAbordaje
+        val esperando = v.estado == "ASIGNADO" || v.estado == "EN_ORIGEN"
+        grupoPin.visibility = if (!pin.isNullOrBlank() && esperando) View.VISIBLE else View.GONE
+        tvPin.text = pin ?: ""
+        tvPin.contentDescription = getString(R.string.pin_abordaje) + " " + (pin ?: "").toCharArray().joinToString(" ")
+    }
+
+    override fun alertaEnviada(mensaje: String, folio: String) {
         botonEmergencia.reiniciar()
         AlertDialog.Builder(this)
             .setTitle("Alerta enviada")
@@ -369,12 +385,13 @@ class ActivityViajePasajero : AppCompatActivity(){
             .setNegativeButton("Cerrar", null)
             .show()
     }
-    fun errorEmergencia(mensaje: String) {
+    override fun errorEmergencia(mensaje: String) {
         botonEmergencia.reiniciar()
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }
     override fun onDestroy() {
         dialogoCancelar?.dismiss()
+        if (::presenterEmergencia.isInitialized) presenterEmergencia.destruir()
         super.onDestroy()
     }
 }

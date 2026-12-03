@@ -13,5 +13,8 @@ data class dataCuenta(
     @SerializedName("colonia") val colonia: String = "",
     @SerializedName("codigo_postal") val codigoPostal: String = "",
     @SerializedName("correo") val correo: String = "",
-    @SerializedName("calificacion") val calificacion: Double = 5.0
+    @SerializedName("calificacion") val calificacion: Double = 5.0,
+    // Solo conductores (obtener_perfil.php): número del taxi y estado de sus documentos
+    @SerializedName("numero_economico") val numeroEconomico: String? = null,
+    @SerializedName("estado_revision") val estadoRevision: String? = null
 )

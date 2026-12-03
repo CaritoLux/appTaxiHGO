@@ -117,10 +117,6 @@ class ActivityInicioConductor : AppCompatActivity(), InicioConductorContract.Vie
                     startActivity(Intent(this, ActivityCuenta::class.java))
                     false
                 }
-                R.id.nav_ganancias -> {
-                    mostrarError("Tus ganancias de hoy aparecen en esta pantalla (Cobrado hoy).")
-                    false
-                }
                 else -> true
             }
         }
@@ -256,17 +252,12 @@ class ActivityInicioConductor : AppCompatActivity(), InicioConductorContract.Vie
         mostrarDialogo(getString(R.string.aviso_central_titulo), aviso, getString(R.string.entendido))
     }
 
+    // C01 / C03 / C06: un conductor sin autorizar no ve el mapa; va directo a Mis documentos
     override fun cuentaNoAprobada(estadoRevision: String) {
-        val mensaje = when (estadoRevision) {
-            "EN_REVISION" -> "La central está revisando tus documentos. Te avisaremos cuando tu cuenta esté autorizada."
-            "RECHAZADO" -> "La central pidió correcciones en tus documentos. Revísalos en Mis documentos."
-            else -> "Captura los datos de tu taxi y sube tus documentos para que la central autorice tu cuenta."
-        }
         btnDisponibilidad.isEnabled = false
-        mostrarDialogo(
-            "Tu cuenta aún no está autorizada", mensaje, getString(R.string.ir_a_mis_documentos),
-            textoSecundario = getString(R.string.ahora_no), alPrincipal = { abrirMisDocumentos() }
-        )
+        if (isFinishing || isDestroyed) return
+        clsNavegacion.abrirMisDocumentos(this, comoInicio = true)
+        finish()
     }
 
     override fun mostrarOferta(oferta: dataOferta) {

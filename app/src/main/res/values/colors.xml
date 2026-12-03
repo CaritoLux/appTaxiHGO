@@ -4,32 +4,35 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Colores del diseño TaxiH-GO -->
-    <color name="relleno">#17191C</color>
-    <color name="relleno_2">#2A2F35</color>
-    <color name="tarjeta">#202328</color>
-    <color name="tinta">#F1F1F1</color>
-    <color name="tinta_2">#A9AEB5</color>
+    <!-- Colores del diseño TaxiH-GO (tema claro, ver LEEME del diseño) -->
+    <color name="relleno">#F3F4F6</color>
+    <color name="relleno_2">#E5E7EB</color>
+    <color name="tarjeta">#FFFFFF</color>
+    <color name="tinta">#111111</color>
+    <color name="tinta_2">#5C5F66</color>
     <color name="blanco">#FFFFFF</color>
 
-    <!-- Colores de marca -->
-    <color name="marca">#F4B71A</color>
+    <!-- Colores de marca: el amarillo solo para la acción principal -->
+    <color name="marca">#F1B919</color>
     <color name="marca_oscuro">#5A4A0F</color>
+    <color name="marca_suave">#FDF3D3</color>
     <color name="sobre_marca_oscuro">#FFE9A6</color>
-    <color name="sobre_marca">#1A1400</color>
+    <color name="sobre_marca">#111111</color>
 
     <!-- Estados y elementos -->
-    <color name="linea">#5B6066</color>
-    <color name="exito">#2E7D32</color>
-    <color name="peligro">#B3261E</color>
-    <color name="enlace">#A8C7FA</color>
+    <color name="linea">#D1D5DB</color>
+    <color name="exito">#1E7D3B</color>
+    <color name="exito_suave">#E3F2E7</color>
+    <color name="peligro">#D92D20</color>
+    <color name="peligro_suave">#FDECEA</color>
+    <color name="enlace">#1D4ED8</color>
 
     <!-- Navegación y botones -->
-    <color name="navegacion_fondo">#101215</color>
-    <color name="boton_circular">#101215</color>
-    <color name="fondo_boton_principal">#F4B71A</color>
+    <color name="navegacion_fondo">#FFFFFF</color>
+    <color name="boton_circular">#FFFFFF</color>
+    <color name="fondo_boton_principal">#F1B919</color>
 
     <!-- Error -->
-    <color name="rojo_error">#DC2626</color>
+    <color name="rojo_error">#D92D20</color>
 
 </resources>

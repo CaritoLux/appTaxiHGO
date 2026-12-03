@@ -66,6 +66,39 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- C01 a C06 · Mis documentos y Documento (licencia, tarjetón, INE, fotos) -->
+        <activity
+            android:name=".view.ActivityMisDocumentos"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".view.ActivityDocumento"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Compartidas: Calificar (C21 / P22) y Reportar incidente (P28 a P30) -->
+        <activity
+            android:name=".view.ActivityCalificar"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".view.ActivityReportarIncidente"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Fotos de documentos tomadas con la cámara -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/rutas_archivos" />
+        </provider>
+
 
         <!-- Módulo del pasajero -->
         <activity

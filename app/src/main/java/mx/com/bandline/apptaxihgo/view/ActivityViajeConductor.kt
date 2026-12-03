@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.EditText
+import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -19,7 +20,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doOnTextChanged
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -31,12 +35,13 @@ import mx.com.bandline.apptaxihgo.model.ConductorModel
 import mx.com.bandline.apptaxihgo.model.clsUbicacion
 import mx.com.bandline.apptaxihgo.model.dataTaxiCercano
 import mx.com.bandline.apptaxihgo.model.dataViaje
+import mx.com.bandline.apptaxihgo.presenter.EmergenciaPresenter
 import mx.com.bandline.apptaxihgo.presenter.ViajeConductorContract
 import mx.com.bandline.apptaxihgo.presenter.ViajeConductorPresenter
 import org.maplibre.android.MapLibre
 
 
-class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View {
+class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View, EmergenciaPresenter.Vista {
 
     companion object {
         private const val SEGUNDOS_ENTRE_LECTURAS_GPS = 4
@@ -62,6 +67,12 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View 
     private var dialogo: AlertDialog? = null
     private var dialogoCancelar: AlertDialog? = null
     private var tvErrorCancelar: TextView? = null
+    private var dialogoPin: AlertDialog? = null
+    private var tilPin: TextInputLayout? = null
+    private var tvPinIntentos: TextView? = null
+    private var dialogoEmergencia: AlertDialog? = null
+    private var botonEmergencia: BotonEmergencia? = null
+    private lateinit var presenterEmergencia: EmergenciaPresenter
 
     private val reloj = Handler(Looper.getMainLooper())
     private val tic = object : Runnable {
@@ -106,6 +117,8 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View 
         btnCancelar.setOnClickListener { presenter.pedirCancelar() }
         findViewById<MaterialButton>(R.id.btn_navegar).setOnClickListener { navegar() }
         findViewById<MaterialButton>(R.id.btn_llamar).setOnClickListener { llamar() }
+        presenterEmergencia = EmergenciaPresenter(this)
+        findViewById<View>(R.id.btn_emergencia).setOnClickListener { mostrarEmergencia() }
     }
 
     override fun onStart() {
@@ -153,6 +166,7 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View 
     override fun mostrarViaje(viaje: dataViaje) {
         this.viaje = viaje
         val cambio = viaje.estado != estadoMostrado
+        if (viaje.estado != "EN_ORIGEN") dialogoPin?.dismiss()
         estadoMostrado = viaje.estado
         val p = viaje.pasajero
         findViewById<TextView>(R.id.tv_pasajero).text = p?.nombre ?: ""
@@ -240,15 +254,130 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View 
         val v = viaje ?: return
         when (v.estado) {
             "ASIGNADO" -> presenter.llegue()
-            "EN_ORIGEN" -> mostrarDialogo(
-                getString(R.string.confirmar_inicio_titulo), getString(R.string.confirmar_inicio_mensaje),
-                getString(R.string.si_iniciar), getString(R.string.todavia_no)
-            ) { presenter.iniciarViaje() }
+            "EN_ORIGEN" -> presenter.pedirIniciar()
             "EN_CURSO" -> mostrarDialogo(
                 getString(R.string.confirmar_fin_titulo), getString(R.string.cobra_efectivo, clsFormatoViaje.moneda(v.tarifa)),
                 getString(R.string.finalizar_viaje), getString(R.string.seguir_en_viaje)
             ) { presenter.finalizar() }
         }
+    }
+
+    // C18 sin PIN (servidor sin la migración): solo se confirma que el pasajero abordó
+    override fun confirmarInicio() {
+        mostrarDialogo(
+            getString(R.string.confirmar_inicio_titulo), getString(R.string.confirmar_inicio_mensaje),
+            getString(R.string.si_iniciar), getString(R.string.todavia_no)
+        ) { presenter.iniciarViaje() }
+    }
+
+    // C18 con PIN de abordaje: el pasajero lo dicta y el servidor lo compara
+    override fun pedirPin(intentosRestantes: Int?) {
+        if (isFinishing || isDestroyed) return
+        if (dialogoPin?.isShowing == true) return
+        val vistaDialogo = layoutInflater.inflate(R.layout.dialog_pin_abordaje, null)
+        val til: TextInputLayout = vistaDialogo.findViewById(R.id.til_pin)
+        val etPin: TextInputEditText = vistaDialogo.findViewById(R.id.et_pin)
+        val tvIntentos: TextView = vistaDialogo.findViewById(R.id.tv_pin_intentos)
+        tilPin = til
+        tvPinIntentos = tvIntentos
+        if (intentosRestantes != null && intentosRestantes < 5) {
+            tvIntentos.text = getString(R.string.pin_intentos, intentosRestantes)
+            tvIntentos.visibility = View.VISIBLE
+        }
+        val d = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.confirmar_inicio_titulo))
+            .setView(vistaDialogo)
+            .setPositiveButton(getString(R.string.si_iniciar), null)
+            .setNegativeButton(getString(R.string.todavia_no), null)
+            .create()
+        val enviar = { presenter.iniciarConPin(etPin.text?.toString() ?: "") }
+        etPin.setOnEditorActionListener { _, _, _ -> enviar(); true }
+        etPin.doOnTextChanged { _, _, _, _ -> til.error = null }
+        d.setOnShowListener {
+            d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { enviar() }
+            if (intentosRestantes == 0) {
+                mostrarErrorPin(getString(R.string.pin_sin_intentos), true)
+            } else {
+                etPin.requestFocus()
+                d.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+            }
+        }
+        d.setOnDismissListener { tilPin = null; tvPinIntentos = null }
+        dialogoPin = d
+        d.show()
+    }
+
+    override fun mostrarErrorPin(mensaje: String, bloqueado: Boolean) {
+        val til = tilPin
+        if (til == null || dialogoPin?.isShowing != true) {
+            mostrarError(mensaje)
+            return
+        }
+        til.error = mensaje
+        tvPinIntentos?.visibility = View.GONE
+        if (bloqueado) {
+            til.isEnabled = false
+            dialogoPin?.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = false
+        }
+    }
+
+    override fun mostrarCargandoPin(cargando: Boolean) {
+        val boton = dialogoPin?.getButton(AlertDialog.BUTTON_POSITIVE) ?: return
+        boton.isEnabled = !cargando
+        boton.text = getString(if (cargando) R.string.pin_verificando else R.string.si_iniciar)
+    }
+
+    // Emergencia (C15 a C19): botón SOS de 3 s dentro de un cuadro para que no se mande por accidente
+    private fun mostrarEmergencia() {
+        if (isFinishing || isDestroyed) return
+        val vistaDialogo = layoutInflater.inflate(R.layout.dialog_emergencia, null)
+        val boton = BotonEmergencia(
+            vistaDialogo.findViewById(R.id.fondo_emergencia),
+            vistaDialogo.findViewById<ProgressBar>(R.id.pb_emergencia),
+            vistaDialogo.findViewById(R.id.tv_emergencia)
+        ) {
+            val v = viaje
+            if (v == null) {
+                botonEmergencia?.reiniciar()
+            } else {
+                val lat = yoLat
+                val lng = yoLng
+                presenterEmergencia.enviar(token, v.idViaje) { if (lat != null && lng != null) lat to lng else null }
+            }
+        }
+        botonEmergencia = boton
+        dialogoEmergencia?.dismiss()
+        dialogoEmergencia = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.emergencia))
+            .setView(vistaDialogo)
+            .setPositiveButton(getString(R.string.llamar_911)) { _, _ -> llamar911() }
+            .setNegativeButton(getString(R.string.cerrar), null)
+            .setOnDismissListener { boton.detener(); botonEmergencia = null }
+            .show()
+    }
+
+    private fun llamar911() {
+        try {
+            startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:911")))
+        } catch (e: ActivityNotFoundException) {
+            mostrarError(getString(R.string.sin_telefono))
+        }
+    }
+
+    override fun alertaEnviada(mensaje: String, folio: String) {
+        dialogoEmergencia?.dismiss()
+        if (isFinishing || isDestroyed) return
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.alerta_enviada))
+            .setMessage(mensaje + "\n\nFolio: " + folio)
+            .setPositiveButton(getString(R.string.llamar_911)) { _, _ -> llamar911() }
+            .setNegativeButton(getString(R.string.cerrar), null)
+            .show()
+    }
+
+    override fun errorEmergencia(mensaje: String) {
+        botonEmergencia?.reiniciar()
+        mostrarError(mensaje)
     }
 
     private fun navegar() {
@@ -273,7 +402,7 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View 
 
     override fun viajeFinalizado(viaje: dataViaje) {
         // Calificar al pasajero (C21) es del Módulo 3; si todavía no está en el proyecto se regresa al inicio
-        if (clsNavegacion.irACalificar(this, viaje.idViaje)) {
+        if (clsNavegacion.irACalificar(this, viaje.idViaje, alTerminar = true)) {
             finish()
         } else {
             Toast.makeText(this, "Viaje finalizado. Cobra " + clsFormatoViaje.moneda(viaje.tarifa) + " en efectivo.", Toast.LENGTH_LONG).show()
@@ -395,9 +524,12 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View 
     override fun onDestroy() {
         dialogo?.dismiss()
         dialogoCancelar?.dismiss()
+        dialogoPin?.dismiss()
+        dialogoEmergencia?.dismiss()
         reloj.removeCallbacksAndMessages(null)
         if (token.isNotEmpty()) {
             presenter.destruir()
+            presenterEmergencia.destruir()
             detenerGps()
         }
         super.onDestroy()

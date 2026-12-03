@@ -19,12 +19,18 @@ interface ViajeConductorContract {
         fun mostrarCargandoCancelar(cargando: Boolean)
         fun cancelasteViaje(mensaje: String)
         fun sesionExpirada()
+
+        /** C18 · Antes de iniciar: confirmar que abordó (sin PIN) o pedir el PIN de abordaje. */
+        fun confirmarInicio()
+        fun pedirPin(intentosRestantes: Int?)
+        fun mostrarErrorPin(mensaje: String, bloqueado: Boolean)
+        fun mostrarCargandoPin(cargando: Boolean)
     }
 
     interface Model {
         val ultimoCodigo: Int
         suspend fun viaje(idViaje: Int): dataRespuesta<dataViaje>
-        suspend fun avanzar(idViaje: Int, accion: String, lat: Double?, lng: Double?): dataRespuesta<dataViaje>
+        suspend fun avanzar(idViaje: Int, accion: String, lat: Double?, lng: Double?, pin: String? = null): dataRespuesta<dataViaje>
         suspend fun enviarUbicacion(lat: Double, lng: Double): dataRespuesta<dataDisponibilidad>
         suspend fun cancelar(peticion: dataCancelar): dataRespuesta<dataViaje>
     }

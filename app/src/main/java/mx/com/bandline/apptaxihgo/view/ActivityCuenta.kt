@@ -51,10 +51,10 @@ class ActivityCuenta : AppCompatActivity() {
             startActivity(Intent(this, ActivityRecuperar::class.java))
         }
 
-        btnCerrarSesion.setOnClickListener {
-            prefs.edit().clear().apply()
-            sesionCerrada()
-        }
+        btnDocumentos.setOnClickListener { clsNavegacion.abrirMisDocumentos(this) }
+
+        // Revoca el token en el servidor (y desconecta al conductor) antes de salir
+        btnCerrarSesion.setOnClickListener { clsSesion.cerrar(this) }
     }
 
     fun mostrarPerfil(perfil: dataCuenta) {
@@ -76,8 +76,9 @@ class ActivityCuenta : AppCompatActivity() {
         tvIniciales.text = "$letra1$letra2"
 
         if (perfil.rol == "CONDUCTOR") {
-            tvRol.text = "Conductor"
-            tvCalificacion.text = "★ ${perfil.calificacion}"
+            // C27 · "Conductor · taxi 461"
+            tvRol.text = if (perfil.numeroEconomico.isNullOrBlank()) "Conductor" else getString(R.string.conductor_taxi, perfil.numeroEconomico)
+            tvCalificacion.text = clsFormatoConductor.calificacion(perfil.calificacion)
             tvCalificacion.visibility = View.VISIBLE
             btnDocumentos.visibility = View.VISIBLE
         } else {
