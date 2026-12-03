@@ -9,11 +9,12 @@
     android:paddingEnd="24dp">
 
     <TextView
+        android:id="@+id/tv_ayuda_cancelar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="¿Por qué cancelas?"
-        android:textColor="#666666"
-        android:textSize="14sp" />
+        android:textColor="@color/tinta_2"
+        android:textSize="15sp" />
 
     <RadioGroup
         android:id="@+id/rg_motivos"
@@ -45,7 +46,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:textColor="#C62828"
+        android:textColor="@color/peligro"
         android:textSize="13sp"
         android:visibility="gone" />
 </LinearLayout>

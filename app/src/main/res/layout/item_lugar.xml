@@ -18,7 +18,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="40dp"
             android:layout_height="40dp"
-            app:cardBackgroundColor="#F5F5F5"
+            app:cardBackgroundColor="@color/relleno"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp">
 
@@ -43,7 +43,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textSize="15sp" />
 
             <TextView
@@ -53,7 +53,7 @@
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="#666666"
+                android:textColor="@color/tinta_2"
                 android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>
@@ -62,5 +62,5 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="54dp"
-        android:background="#EEEEEE" />
+        android:background="@color/relleno_2" />
 </LinearLayout>

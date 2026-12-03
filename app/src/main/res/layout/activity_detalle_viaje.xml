@@ -9,14 +9,13 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_regresar"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
+        style="@style/Widget.TaxiHGO.Boton.Texto"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
         android:text="← Regresar"
-        android:textAllCaps="false"
-        android:textColor="#111111" />
+        android:textColor="@color/tinta" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -35,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Detalle del viaje"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
@@ -59,9 +58,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textColor="#111111"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/tv_estado"
@@ -71,8 +69,7 @@
                     android:paddingTop="2dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="2dp"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="sans-serif-medium" android:textSize="12sp" />
             </LinearLayout>
 
             <TextView
@@ -80,7 +77,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="#666666"
+                android:textColor="@color/tinta_2"
                 android:textSize="13sp" />
 
             <!-- Ruta -->
@@ -88,7 +85,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="#F5F5F5"
+                app:cardBackgroundColor="@color/relleno"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp">
 
@@ -102,14 +99,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="● Origen"
-                        android:textColor="#666666"
+                        android:textColor="@color/tinta_2"
                         android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tv_origen"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
+                        android:textColor="@color/tinta"
                         android:textSize="15sp" />
 
                     <TextView
@@ -117,14 +114,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="■ Destino"
-                        android:textColor="#666666"
+                        android:textColor="@color/tinta_2"
                         android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tv_destino"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
+                        android:textColor="@color/tinta"
                         android:textSize="15sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -147,13 +144,13 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Distancia"
-                        android:textColor="#666666" />
+                        android:textColor="@color/tinta_2" />
 
                     <TextView
                         android:id="@+id/tv_distancia"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111" />
+                        android:textColor="@color/tinta" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -167,13 +164,13 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Tarifa (efectivo)"
-                        android:textColor="#666666" />
+                        android:textColor="@color/tinta_2" />
 
                     <TextView
                         android:id="@+id/tv_tarifa"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
+                        android:textColor="@color/tinta"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -189,13 +186,13 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Conductor"
-                        android:textColor="#666666" />
+                        android:textColor="@color/tinta_2" />
 
                     <TextView
                         android:id="@+id/tv_persona"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111" />
+                        android:textColor="@color/tinta" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -209,13 +206,13 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Tu calificación"
-                        android:textColor="#666666" />
+                        android:textColor="@color/tinta_2" />
 
                     <TextView
                         android:id="@+id/tv_mi_calificacion"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111" />
+                        android:textColor="@color/tinta" />
                 </LinearLayout>
 
                 <TextView
@@ -225,7 +222,7 @@
                     android:layout_marginTop="8dp"
                     android:background="#FDECEA"
                     android:padding="10dp"
-                    android:textColor="#C62828"
+                    android:textColor="@color/peligro"
                     android:textSize="13sp"
                     android:visibility="gone" />
             </LinearLayout>
@@ -237,21 +234,18 @@
                 android:layout_marginTop="20dp"
                 android:backgroundTint="#F5B800"
                 android:text="Calificar viaje"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textStyle="bold"
+                android:textColor="@color/tinta"
                 android:visibility="gone"
                 app:cornerRadius="28dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_reportar"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.TaxiHGO.Boton.Contorno"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="8dp"
                 android:text="Reportar incidente"
-                android:textAllCaps="false"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

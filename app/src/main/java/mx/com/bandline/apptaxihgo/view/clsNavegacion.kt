@@ -105,7 +105,7 @@ object clsNavegacion {
     
 
 
-    const val MI_VIAJE = "mx.com.bandline.apptaxihgo.view.ActivityMiViaje" //Activityviajepasajero
+    const val MI_VIAJE = "mx.com.bandline.apptaxihgo.view.ActivityViajePasajero"
     const val MIS_VIAJES = "mx.com.bandline.apptaxihgo.view.ActivityMisViajes"
     const val EXTRA_FOLIO = "FOLIO"
 

@@ -12,7 +12,7 @@
         android:id="@+id/tv_sin_conexion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#C62828"
+        android:background="@color/peligro"
         android:gravity="center"
         android:padding="8dp"
         android:text="Sin conexión, reintentando…"
@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:text="Mi viaje"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
@@ -51,10 +51,9 @@
                 android:paddingTop="3dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="3dp"
-                android:text="TU TAXI VA EN CAMINO"
-                android:textColor="#111111"
+                android:fontFamily="sans-serif-medium" android:text="TU TAXI VA EN CAMINO"
+                android:textColor="@color/tinta"
                 android:textSize="12sp"
-                android:textStyle="bold"
                 android:visibility="gone" />
 
             <TextView
@@ -63,7 +62,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Cargando tu viaje…"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -72,7 +71,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#666666"
+                android:textColor="@color/tinta_2"
                 android:textSize="14sp" />
 
             <ProgressBar
@@ -106,10 +105,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/pin_abordaje"
+                        android:fontFamily="sans-serif-medium" android:text="@string/pin_abordaje"
                         android:textColor="@color/tinta"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/tv_pin_ayuda"
@@ -145,7 +143,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="#F5F5F5"
+                    app:cardBackgroundColor="@color/relleno"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -171,24 +169,22 @@
                                 android:paddingTop="2dp"
                                 android:paddingEnd="8dp"
                                 android:paddingBottom="2dp"
-                                android:textColor="#111111"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                                android:textSize="16sp" />
 
                             <TextView
                                 android:id="@+id/tv_numero_taxi"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:textColor="#111111"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
+                                android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                                android:textSize="15sp" />
 
                             <TextView
                                 android:id="@+id/tv_vehiculo"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="#666666"
+                                android:textColor="@color/tinta_2"
                                 android:textSize="13sp" />
                         </LinearLayout>
 
@@ -210,7 +206,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="center"
-                                    android:textColor="#111111"
+                                    android:textColor="@color/tinta"
                                     android:textStyle="bold" />
                             </com.google.android.material.card.MaterialCardView>
 
@@ -219,16 +215,15 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:textColor="#666666"
+                                android:textColor="@color/tinta_2"
                                 android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/tv_conductor"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="#111111"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                                android:textSize="14sp" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -245,21 +240,19 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_compartir"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.TaxiHGO.Boton.Contorno"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:text="Compartir viaje"
-                    android:textAllCaps="false"
-                    android:textColor="#111111" />
+                    android:textColor="@color/tinta" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_reportar"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.TaxiHGO.Boton.Texto"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:text="Reportar incidente"
-                    android:textAllCaps="false"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -280,7 +273,7 @@
                     android:layout_marginTop="4dp"
                     android:gravity="center"
                     android:text="Mantén presionado 3 segundos para enviar la alerta."
-                    android:textColor="#666666"
+                    android:textColor="@color/tinta_2"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -289,7 +282,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:cardBackgroundColor="#F5F5F5"
+                app:cardBackgroundColor="@color/relleno"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp">
 
@@ -303,14 +296,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Te recogemos en"
-                        android:textColor="#666666"
+                        android:textColor="@color/tinta_2"
                         android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tv_origen"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
+                        android:textColor="@color/tinta"
                         android:textSize="15sp" />
 
                     <TextView
@@ -318,14 +311,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Destino"
-                        android:textColor="#666666"
+                        android:textColor="@color/tinta_2"
                         android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tv_destino"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
+                        android:textColor="@color/tinta"
                         android:textSize="15sp" />
 
                     <TextView
@@ -333,16 +326,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Tarifa estimada"
-                        android:textColor="#666666"
+                        android:textColor="@color/tinta_2"
                         android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tv_tarifa"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                        android:textSize="15sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
@@ -363,23 +355,17 @@
             android:layout_height="56dp"
             android:backgroundTint="#F5B800"
             android:text="Volver al inicio"
-            android:textAllCaps="false"
-            android:textColor="#111111"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:textColor="@color/tinta"
             android:visibility="gone"
             app:cornerRadius="28dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_secundario"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.TaxiHGO.Boton.Texto"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:text="Cancelar viaje"
-            android:textAllCaps="false"
-            android:textColor="#D32F2F"
-            android:textSize="15sp"
-            android:textStyle="bold"
+            android:textColor="@color/peligro"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

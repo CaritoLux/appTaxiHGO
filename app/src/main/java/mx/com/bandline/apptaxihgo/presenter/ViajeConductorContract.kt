@@ -9,7 +9,8 @@ interface ViajeConductorContract {
     interface View {
         fun mostrarViaje(viaje: dataViaje)
         fun viajeFinalizado(viaje: dataViaje)
-        fun viajeCancelado(mensaje: String)
+        /** El viaje se canceló (por el pasajero o la central). [viaje] trae quién canceló y el motivo, si se conoce. */
+        fun viajeCancelado(mensaje: String, viaje: dataViaje? = null)
         fun mostrarSinConexion(sinConexion: Boolean)
         fun mostrarCargando(cargando: Boolean)
         fun mostrarError(mensaje: String)

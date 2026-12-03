@@ -30,9 +30,8 @@
             android:id="@+id/tv_nombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/tinta"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/tv_detalle"
@@ -51,8 +50,7 @@
         android:paddingTop="4dp"
         android:paddingEnd="10dp"
         android:paddingBottom="4dp"
-        android:textSize="12sp"
-        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium" android:textSize="12sp"
         android:visibility="gone" />
 
     <ImageView

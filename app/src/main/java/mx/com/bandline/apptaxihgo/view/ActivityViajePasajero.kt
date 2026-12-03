@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
@@ -321,14 +322,17 @@ class ActivityViajePasajero : AppCompatActivity(), EmergenciaPresenter.Vista {
             opcion.text = motivo
             rgMotivos.addView(opcion)
         }
-        val titulo = if (viaje?.estado == "BUSCANDO") "Cancelar solicitud" else "Cancelar viaje"
+        // P15: primero se confirma ("¿Seguro…?") y se elige el motivo; el conductor recibe el aviso al momento
+        val titulo = getString(if (viaje?.estado == "BUSCANDO") R.string.cancelar_pregunta_solicitud else R.string.cancelar_pregunta_viaje)
+        vistaDialogo.findViewById<TextView>(R.id.tv_ayuda_cancelar).setText(R.string.cancelar_pregunta_ayuda)
         val dialogo = AlertDialog.Builder(this)
             .setTitle(titulo)
             .setView(vistaDialogo)
             .setPositiveButton("Sí, cancelar", null)
-            .setNegativeButton("No, regresar", null)
+            .setNegativeButton("No, seguir", null)
             .create()
         dialogo.setOnShowListener {
+            dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(this, R.color.peligro))
             dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val elegido: RadioButton? = vistaDialogo.findViewById(rgMotivos.checkedRadioButtonId)
                 presenter.cancelar(token, elegido?.text?.toString(), etComentario.text.toString())

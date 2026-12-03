@@ -39,3 +39,12 @@
 -keepclassmembers class kotlinx.coroutines.** {
     volatile <fields>;
 }
+
+# 7. GSON CON TypeToken (GestionModel lee los errores por campo con un TypeToken)
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+
+# 8. RETROFIT CON FUNCIONES suspend: R8 en modo completo necesita Response y Continuation con sus genéricos
+-keep,allowobfuscation,allowshrinking interface retrofit2.Call
+-keep,allowobfuscation,allowshrinking class retrofit2.Response
+-keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation

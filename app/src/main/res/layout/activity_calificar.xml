@@ -73,9 +73,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:textColor="@color/tinta"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/tv_detalle"
@@ -89,7 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:text="@string/como_estuvo"
+                android:textStyle="bold" android:text="@string/como_estuvo"
                 android:textSize="24sp" />
 
             <LinearLayout

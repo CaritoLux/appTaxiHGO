@@ -32,6 +32,9 @@
     <color name="boton_circular">#FFFFFF</color>
     <color name="fondo_boton_principal">#F1B919</color>
 
+    <!-- Fondo del ícono de la app (taxi amarillo sobre azul marino) -->
+    <color name="ic_launcher_fondo">#17324D</color>
+
     <!-- Error -->
     <color name="rojo_error">#D92D20</color>
 

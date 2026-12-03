@@ -4,7 +4,12 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import android.media.RingtoneManager
 import android.os.Bundle
+import android.os.VibratorManager
+import android.os.Vibrator
+import android.os.VibrationEffect
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -472,12 +477,55 @@ class ActivityViajeConductor : AppCompatActivity(), ViajeConductorContract.View,
         irAlInicioConductor()
     }
 
-    override fun viajeCancelado(mensaje: String) {
+    // Aviso a pantalla completa (no un cuadro pequeño): el conductor debe enterarse aunque vaya manejando.
+    // El servidor ya lo dejó DISPONIBLE; al tocar el botón regresa al inicio ("Estás disponible").
+    override fun viajeCancelado(mensaje: String, viaje: dataViaje?) {
+        if (isFinishing || isDestroyed) return
         dialogoCancelar?.dismiss()
-        mostrarDialogo(
-            getString(R.string.cancelado_pasajero_titulo), getString(R.string.sigues_disponible),
-            getString(R.string.entendido), cancelable = false
-        ) { irAlInicioConductor() }
+        dialogoPin?.dismiss()
+        dialogoEmergencia?.dismiss()
+        dialogo?.dismiss()
+        detenerGps()
+        val aviso: View = findViewById(R.id.aviso_cancelado)
+        if (aviso.visibility == View.VISIBLE) return
+        val tvMensaje: TextView = findViewById(R.id.tv_cancelado_mensaje)
+        val tvMotivo: TextView = findViewById(R.id.tv_cancelado_motivo)
+        tvMensaje.text = if (viaje == null || viaje.canceladoPor == null || viaje.canceladoPor == "PASAJERO") {
+            getString(R.string.cancelado_aviso_mensaje)
+        } else {
+            mensaje
+        }
+        val motivo = viaje?.motivoCancelacion
+        if (!motivo.isNullOrBlank()) {
+            tvMotivo.text = getString(R.string.cancelado_aviso_motivo, motivo)
+            tvMotivo.visibility = View.VISIBLE
+        } else {
+            tvMotivo.visibility = View.GONE
+        }
+        findViewById<View>(R.id.btn_cancelado_inicio).setOnClickListener { irAlInicioConductor() }
+        aviso.alpha = 0f
+        aviso.visibility = View.VISIBLE
+        aviso.animate().alpha(1f).setDuration(200).start()
+        avisarConVibracionYSonido()
+    }
+
+    private fun avisarConVibracionYSonido() {
+        try {
+            val vibrador = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                getSystemService(VibratorManager::class.java)?.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(VIBRATOR_SERVICE) as? Vibrator
+            }
+            vibrador?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 500, 200, 500, 200, 500), -1))
+        } catch (e: Exception) {
+            // sin vibración en este equipo
+        }
+        try {
+            RingtoneManager.getRingtone(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))?.play()
+        } catch (e: Exception) {
+            // sin sonido
+        }
     }
 
     override fun mostrarSinConexion(sinConexion: Boolean) {

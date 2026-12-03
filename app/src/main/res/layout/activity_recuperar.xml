@@ -9,11 +9,11 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_regresar"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
+        style="@style/Widget.TaxiHGO.Boton.Texto"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:text="←"
-        android:textColor="#111111"
+        android:textColor="@color/tinta"
         android:textSize="22sp" />
 
     <TextView
@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="Recuperar\ncontraseña"
-        android:textColor="#111111"
+        android:textColor="@color/tinta"
         android:textSize="28sp"
         android:textStyle="bold" />
 
@@ -31,29 +31,28 @@
         android:layout_marginTop="8dp"
         android:layout_marginBottom="28dp"
         android:text="Escribe el correo de tu cuenta. Te enviaremos un código de 6 dígitos para crear una contraseña nueva."
-        android:textColor="#666666"
+        android:textColor="@color/tinta_2"
         android:textSize="14sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="6dp"
-        android:text="Correo electrónico"
-        android:textColor="#111111"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:fontFamily="sans-serif-medium" android:text="Correo electrónico"
+        android:textColor="@color/tinta"
+        android:textSize="14sp" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_correo"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:boxBackgroundColor="#F5F5F5"
+        app:boxBackgroundColor="@color/relleno"
         app:boxCornerRadiusBottomEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="#111111"
+        app:boxStrokeColor="@color/tinta"
         app:hintEnabled="false">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -61,7 +60,7 @@
             android:layout_height="wrap_content"
             android:hint="correo@ejemplo.com"
             android:inputType="textEmailAddress"
-            android:textColor="#111111"
+            android:textColor="@color/tinta"
             android:textColorHint="#757575"
             android:textCursorDrawable="@null" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -77,10 +76,7 @@
         android:layout_height="54dp"
         android:backgroundTint="#F5B800"
         android:text="Enviar código"
-        android:textAllCaps="false"
-        android:textColor="#111111"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        android:textColor="@color/tinta"
         app:cornerRadius="27dp" />
 
 </LinearLayout>

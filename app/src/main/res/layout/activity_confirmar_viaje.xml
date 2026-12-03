@@ -63,8 +63,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Destino"
-                        android:textColor="#666666"
-                        android:textSize="11sp" />
+                        android:textColor="@color/tinta_2"
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/tv_destino"
@@ -73,9 +73,8 @@
                         android:ellipsize="end"
                         android:maxWidth="230dp"
                         android:maxLines="1"
-                        android:textColor="#111111"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:textColor="@color/tinta"
+                        android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
@@ -98,14 +97,14 @@
             android:layout_width="36dp"
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
-            android:background="#DDDDDD" />
+            android:background="@color/linea" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="Confirma tu viaje"
-            android:textColor="#111111"
+            android:textColor="@color/tinta"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -131,7 +130,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="Calculando la ruta y la tarifa…"
-                android:textColor="#666666"
+                android:textColor="@color/tinta_2"
                 android:textSize="14sp" />
         </LinearLayout>
 
@@ -153,15 +152,13 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_reintentar"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.TaxiHGO.Boton.Texto"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minWidth="0dp"
                 android:paddingStart="0dp"
                 android:text="Reintentar"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textStyle="bold" />
+                android:textColor="@color/tinta" />
         </LinearLayout>
 
         <!-- P05: tarifa -->
@@ -174,7 +171,7 @@
             app:cardBackgroundColor="#FFFFFF"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="#111111"
+            app:strokeColor="@color/tinta"
             app:strokeWidth="2dp">
 
             <LinearLayout
@@ -209,17 +206,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Taxi TaxiH-GO!"
-                        android:textColor="#111111"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:text="Taxi TaxiH-GO!"
+                        android:textColor="@color/tinta"
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_distancia_tiempo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="#666666"
+                        android:textColor="@color/tinta_2"
                         android:textSize="13sp" />
                 </LinearLayout>
 
@@ -233,7 +229,7 @@
                         android:id="@+id/tv_tarifa"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
+                        android:textColor="@color/tinta"
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
@@ -241,8 +237,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="estimado"
-                        android:textColor="#666666"
-                        android:textSize="11sp" />
+                        android:textColor="@color/tinta_2"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -265,7 +261,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:text="Efectivo · pago al conductor"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -275,7 +271,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:boxBackgroundColor="#F5F5F5"
+            app:boxBackgroundColor="@color/relleno"
             app:boxCornerRadiusBottomEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
@@ -286,7 +282,7 @@
             app:counterMaxLength="100"
             app:hintEnabled="false"
             app:startIconDrawable="@drawable/ic_referencia"
-            app:startIconTint="#111111">
+            app:startIconTint="@color/tinta">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_referencia"
@@ -297,7 +293,7 @@
                 android:inputType="textCapSentences"
                 android:maxLength="100"
                 android:maxLines="1"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textColorHint="#888888"
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -313,12 +309,9 @@
                 android:layout_width="0dp"
                 android:layout_height="54dp"
                 android:layout_weight="1"
-                android:backgroundTint="#F5F5F5"
+                android:backgroundTint="@color/relleno"
                 android:text="Cambiar"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:textColor="@color/tinta"
                 app:cornerRadius="27dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -331,10 +324,7 @@
                 android:backgroundTint="#F5B800"
                 android:enabled="false"
                 android:text="Pedir taxi"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:textColor="@color/tinta"
                 app:cornerRadius="27dp" />
         </LinearLayout>
     </LinearLayout>
