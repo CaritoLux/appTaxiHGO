@@ -68,14 +68,23 @@ class ConductorPresentersTest {
         override fun mostrarCargandoCancelar(cargando: Boolean) {}
         override fun cancelasteViaje(mensaje: String) { eventos += "cancelaste" }
         override fun sesionExpirada() { eventos += "sesion" }
+        override fun confirmarInicio() { eventos += "confirmar" }
+        override fun pedirPin(intentosRestantes: Int?) { eventos += "pin:$intentosRestantes" }
+        override fun mostrarErrorPin(mensaje: String, bloqueado: Boolean) { eventos += "errorPin:$bloqueado:$mensaje" }
+        override fun mostrarCargandoPin(cargando: Boolean) {}
     }
 
     private class ModeloViaje : ViajeConductorContract.Model {
         override var ultimoCodigo = 200
         var avance: Pair<Int, dataRespuesta<dataViaje>> = 200 to dataRespuesta(exito = true, datos = viaje("EN_ORIGEN"))
         var cancelaciones = 0
+        var pinesEnviados = mutableListOf<String?>()
         override suspend fun viaje(idViaje: Int) = dataRespuesta(exito = true, datos = viaje("ASIGNADO")).also { ultimoCodigo = 200 }
-        override suspend fun avanzar(idViaje: Int, accion: String, lat: Double?, lng: Double?) = avance.second.also { ultimoCodigo = avance.first }
+        override suspend fun avanzar(idViaje: Int, accion: String, lat: Double?, lng: Double?, pin: String?): dataRespuesta<dataViaje> {
+            pinesEnviados += pin
+            ultimoCodigo = avance.first
+            return avance.second
+        }
         override suspend fun enviarUbicacion(lat: Double, lng: Double) = dataRespuesta(exito = true, datos = dataDisponibilidad("OCUPADO"))
         override suspend fun cancelar(peticion: dataCancelar): dataRespuesta<dataViaje> {
             cancelaciones++
@@ -205,5 +214,74 @@ class ConductorPresentersTest {
     fun otroSinComentario_pideElMotivo() {
         val p = viajeP(VistaViaje(), ModeloViaje())
         assertEquals("Cuéntanos el motivo.", p.validarCancelacion("Otro", "  "))
+    }
+
+    // ------------------------------------------------------------ PIN de abordaje (C18)
+
+    private fun enOrigen(vista: VistaViaje, modelo: ModeloViaje, pinRequerido: Boolean, restantes: Int? = 5): ViajeConductorPresenter {
+        modelo.avance = 200 to dataRespuesta(exito = true, datos = viaje("EN_ORIGEN").copy(pinRequerido = pinRequerido, pinIntentosRestantes = restantes))
+        val p = viajeP(vista, modelo)
+        p.iniciar(7)
+        p.llegue()
+        return p
+    }
+
+    @Test
+    fun iniciarConPin_abreElCuadroDelPin() {
+        val vista = VistaViaje()
+        val p = enOrigen(vista, ModeloViaje(), pinRequerido = true, restantes = 3)
+        p.pedirIniciar()
+        assertEquals("pin:3", vista.eventos.last())
+    }
+
+    @Test
+    fun iniciarSinPin_soloConfirma() {
+        val vista = VistaViaje()
+        val p = enOrigen(vista, ModeloViaje(), pinRequerido = false)
+        p.pedirIniciar()
+        assertEquals("confirmar", vista.eventos.last())
+    }
+
+    @Test
+    fun pinIncompleto_noLlamaALaApi() {
+        val vista = VistaViaje()
+        val modelo = ModeloViaje()
+        val p = enOrigen(vista, modelo, pinRequerido = true)
+        val llamadas = modelo.pinesEnviados.size
+        p.iniciarConPin("12a")
+        assertEquals("errorPin:false:Escribe el PIN de 4 dígitos que el pasajero ve en su app.", vista.eventos.last())
+        assertEquals(llamadas, modelo.pinesEnviados.size)
+    }
+
+    @Test
+    fun pinIncorrecto_muestraLosIntentosQueQuedan() {
+        val vista = VistaViaje()
+        val modelo = ModeloViaje()
+        val p = enOrigen(vista, modelo, pinRequerido = true)
+        modelo.avance = 422 to dataRespuesta(exito = false, mensaje = "El PIN no coincide. Te quedan 4 intentos.", codigo = "PIN_INCORRECTO")
+        p.iniciarConPin(" 0000 ")
+        assertEquals("0000", modelo.pinesEnviados.last())
+        assertEquals("errorPin:false:El PIN no coincide. Te quedan 4 intentos.", vista.eventos.last())
+    }
+
+    @Test
+    fun sinIntentos_bloqueaElPin() {
+        val vista = VistaViaje()
+        val modelo = ModeloViaje()
+        val p = enOrigen(vista, modelo, pinRequerido = true)
+        modelo.avance = 429 to dataRespuesta(exito = false, mensaje = "Superaste los intentos del PIN.")
+        p.iniciarConPin("1111")
+        assertTrue(vista.eventos.last().startsWith("errorPin:true:"))
+    }
+
+    @Test
+    fun pinCorrecto_iniciaElViaje() {
+        val vista = VistaViaje()
+        val modelo = ModeloViaje()
+        val p = enOrigen(vista, modelo, pinRequerido = true)
+        modelo.avance = 200 to dataRespuesta(exito = true, datos = viaje("EN_CURSO"))
+        p.iniciarConPin("3864")
+        assertEquals("3864", modelo.pinesEnviados.last())
+        assertEquals("viaje:EN_CURSO", vista.eventos.last())
     }
 }

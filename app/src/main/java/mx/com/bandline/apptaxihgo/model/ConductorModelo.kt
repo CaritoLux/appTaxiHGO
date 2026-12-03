@@ -51,8 +51,8 @@ class ConductorModel(
 
     override suspend fun viaje(idViaje: Int): dataRespuesta<dataViaje> = leer(api.viajeActivo(bearer, idViaje))
 
-    override suspend fun avanzar(idViaje: Int, accion: String, lat: Double?, lng: Double?): dataRespuesta<dataViaje> =
-        leer(api.avanzarViaje(bearer, dataAvance(idViaje, accion, lat, lng)))
+    override suspend fun avanzar(idViaje: Int, accion: String, lat: Double?, lng: Double?, pin: String?): dataRespuesta<dataViaje> =
+        leer(api.avanzarViaje(bearer, dataAvance(idViaje, accion, lat, lng, pin)))
 
     override suspend fun cancelar(peticion: dataCancelar): dataRespuesta<dataViaje> = leer(api.cancelar(bearer, peticion))
 

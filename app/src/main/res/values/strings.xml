@@ -23,7 +23,7 @@
     <string name="aviso_central_titulo">Aviso de la central</string>
     <string name="solicitud_terminada">Solicitud terminada</string>
     <string name="documentos_vencidos_titulo">Documentos vencidos</string>
-    <string name="ir_a_mis_documentos">Ir a mis documentos</string>
+    <string name="ir_a_mis_documentos">Ir a Mis documentos</string>
 
     <!-- Oferta -->
     <string name="nueva_solicitud">NUEVA SOLICITUD</string>
@@ -41,14 +41,14 @@
     <string name="finalizar_viaje">Finalizar viaje</string>
     <string name="cancelar_viaje">Cancelar viaje</string>
     <string name="etiqueta_ve_por_pasajero">VE POR EL PASAJERO</string>
-    <string name="etiqueta_llegaste">LLEGASTE AL PUNTO</string>
+    <string name="etiqueta_llegaste">LLEGASTE AL PUNTO DE RECOGIDA</string>
     <string name="etiqueta_cobra">COBRA %1$s</string>
     <string name="a_metros_del_punto">A %1$s del punto</string>
     <string name="esperando_a">Esperando a %1$s · %2$s</string>
     <string name="hacia">Hacia %1$s</string>
-    <string name="confirmar_inicio_titulo">¿Iniciar el viaje?</string>
-    <string name="confirmar_inicio_mensaje">Confirma que el pasajero ya abordó.</string>
-    <string name="si_iniciar">Sí, iniciar</string>
+    <string name="confirmar_inicio_titulo">¿El pasajero ya abordó?</string>
+    <string name="confirmar_inicio_mensaje">Inicia el viaje solo cuando el pasajero esté dentro del taxi.</string>
+    <string name="si_iniciar">Sí, iniciar viaje</string>
     <string name="todavia_no">Todavía no</string>
     <string name="confirmar_fin_titulo">¿Finalizar el viaje?</string>
     <string name="cobra_efectivo">Cobra %1$s en efectivo al pasajero.</string>
@@ -63,8 +63,85 @@
 
     <!-- Navegación -->
     <string name="nav_inicio">Inicio</string>
-    <string name="nav_viajes">Viajes</string>
+    <string name="nav_viajes">Mis viajes</string>
     <string name="nav_ganancias">Ganancias</string>
     <string name="nav_cuenta">Cuenta</string>
     <string name="cerrar">Cerrar</string>
+
+    <!-- PIN de abordaje -->
+    <string name="pin_abordaje">PIN de abordaje</string>
+    <string name="pin_ayuda_pasajero">Díselo al conductor al subir. Si no te lo pide, no es tu taxi.</string>
+    <string name="pin_mensaje_conductor">Pide al pasajero el PIN de 4 dígitos que ve en su app. Inicia el viaje solo cuando esté dentro del taxi.</string>
+    <string name="pin_hint">PIN de 4 dígitos</string>
+    <string name="pin_intentos">Te quedan %1$d intentos.</string>
+    <string name="pin_verificando">Verificando…</string>
+    <string name="pin_sin_intentos">Superaste los intentos del PIN. Confirma con el pasajero que sea su taxi o comunícate con la central.</string>
+
+    <!-- Emergencia del conductor -->
+    <string name="emergencia">Emergencia</string>
+    <string name="emergencia_mensaje">Mantén presionado el botón 3 segundos para avisar a la central. Si estás en peligro llama al 911.</string>
+    <string name="llamar_911">Llamar al 911</string>
+    <string name="alerta_enviada">Alerta enviada</string>
+
+    <!-- Calificar (C21 / P22) -->
+    <string name="como_estuvo">¿Cómo estuvo tu viaje?</string>
+    <string name="comentario_opcional">Comentario (opcional)</string>
+    <string name="enviar">Enviar</string>
+    <string name="omitir">Omitir</string>
+    <string name="elige_estrellas">Elige de 1 a 5 estrellas.</string>
+    <string name="gracias_calificar">Gracias por calificar.</string>
+    <string name="contador_200">%1$d/200</string>
+    <string name="contador_500">%1$d/500</string>
+    <string name="estrella_n">%1$d estrellas</string>
+
+    <!-- Reportar incidente (P28 a P30) -->
+    <string name="reportar_incidente">Reportar incidente</string>
+    <string name="tipo_incidente">Tipo de incidente</string>
+    <string name="elige_opcion">Elige una opción</string>
+    <string name="descripcion">Descripción</string>
+    <string name="descripcion_hint">Cuéntanos qué pasó</string>
+    <string name="enviar_reporte">Enviar reporte</string>
+    <string name="reporte_enviado">Reporte enviado</string>
+    <string name="viaje_folio_fecha">Viaje %1$s · %2$s</string>
+    <string name="regresar">Regresar</string>
+
+    <!-- Mis documentos (C01 a C06) -->
+    <string name="mis_documentos">Mis documentos</string>
+    <string name="datos_del_taxi">Datos del taxi</string>
+    <string name="documentos">Documentos</string>
+    <string name="numero_economico">Número económico</string>
+    <string name="placas">Placas</string>
+    <string name="marca">Marca</string>
+    <string name="modelo">Modelo</string>
+    <string name="anio">Año</string>
+    <string name="color">Color</string>
+    <string name="guardar_datos_taxi">Guardar datos del taxi</string>
+    <string name="enviar_a_revision">Enviar a revisión</string>
+    <string name="documentos_listos">%1$d de %2$d documentos listos</string>
+    <string name="toca_para_agregar">Toca para agregar</string>
+    <string name="doc_listo">Listo</string>
+    <string name="doc_falta">Falta</string>
+    <string name="doc_vencido">Vencida</string>
+    <string name="doc_rechazado">Rechazado</string>
+    <string name="doc_aceptado">Aceptado por la central</string>
+    <string name="doc_vigente_hasta">Vigente hasta %1$s</string>
+    <string name="en_revision_titulo">Tus documentos están en revisión</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="actualizar">Actualizar</string>
+    <string name="numero_licencia">Número de licencia</string>
+    <string name="folio_tarjeton">Folio del tarjetón</string>
+    <string name="vigencia">Vigencia</string>
+    <string name="elige_fecha">Elige la fecha</string>
+    <string name="foto_de">Foto de %1$s</string>
+    <string name="foto_ayuda">Toma la foto de frente y con buena luz</string>
+    <string name="foto_formato">JPG o PNG, máximo 5 MB</string>
+    <string name="tomar_foto">Tomar foto</string>
+    <string name="galeria">Galería</string>
+    <string name="guardar">Guardar</string>
+    <string name="guardando">Guardando…</string>
+    <string name="enviando">Enviando…</string>
+    <string name="sin_camara">No hay una app de cámara disponible.</string>
+    <string name="cuenta_no_acceso">Esta cuenta no tiene acceso desde aquí.</string>
+    <string name="conductor_taxi">Conductor · taxi %1$s</string>
+    <string name="ir_al_inicio">Empezar a recibir viajes</string>
 </resources>

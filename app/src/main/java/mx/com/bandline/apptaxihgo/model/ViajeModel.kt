@@ -20,8 +20,8 @@ class ViajeModel {
         return leer(response)
     }
 
-    suspend fun emergencia(token: String, idViaje: Int): dataRespuesta<dataFolio> {
-        val response = RetrofitCliente.apiService.emergencia("Bearer $token", dataEmergencia(idViaje))
+    suspend fun emergencia(token: String, idViaje: Int, lat: Double? = null, lng: Double? = null): dataRespuesta<dataFolio> {
+        val response = RetrofitCliente.apiService.emergencia("Bearer $token", dataEmergencia(idViaje, lat, lng))
         return leer(response)
     }
 

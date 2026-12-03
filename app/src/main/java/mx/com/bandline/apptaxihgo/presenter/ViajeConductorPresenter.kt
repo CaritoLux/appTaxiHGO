@@ -26,6 +26,7 @@ class ViajeConductorPresenter(
         const val ESPERA_NO_SE_PRESENTO_S = 300
         const val SEGUNDOS_ENTRE_CONSULTAS = 4
         const val SEGUNDOS_ENTRE_UBICACIONES = 5
+        private val PIN_VALIDO = Regex("^[0-9]{4}$")
     }
 
     private val alcance = CoroutineScope(SupervisorJob() + contexto)
@@ -118,34 +119,66 @@ class ViajeConductorPresenter(
 
     fun llegue() = avanzar("LLEGUE")
 
+    /**
+     * Botón "Iniciar viaje" (C17 → C18). Si el servidor pide PIN de abordaje se abre el cuadro del PIN;
+     * si no (servidor sin la migración del PIN), solo se confirma que el pasajero ya abordó.
+     */
+    fun pedirIniciar() {
+        val v = ultimo ?: return
+        if (v.estado != "EN_ORIGEN") return
+        if (v.pinRequerido) vista.pedirPin(v.pinIntentosRestantes) else vista.confirmarInicio()
+    }
+
+    /** Sin PIN: el conductor ya confirmó en el cuadro "¿El pasajero ya abordó?". */
     fun iniciarViaje() = avanzar("INICIAR")
+
+    fun validarPin(pin: String): String? =
+        if (PIN_VALIDO.matches(pin.trim())) null else "Escribe el PIN de 4 dígitos que el pasajero ve en su app."
+
+    /** Con PIN: el servidor lo compara y cuenta los intentos (máximo 5). */
+    fun iniciarConPin(pin: String) {
+        val error = validarPin(pin)
+        if (error != null) {
+            vista.mostrarErrorPin(error, false)
+            return
+        }
+        avanzar("INICIAR", pin.trim())
+    }
 
     fun finalizar() = avanzar("FINALIZAR")
 
-    private fun avanzar(accion: String) {
+    private fun avanzar(accion: String, pin: String? = null) {
         if (ocupado) return
         ocupado = true
         alcance.launch {
             try {
-                vista.mostrarCargando(true)
-                val r = modelo.avanzar(id, accion, lat, lng)
-                vista.mostrarCargando(false)
+                cargando(true, pin != null)
+                val r = modelo.avanzar(id, accion, lat, lng, pin)
+                cargando(false, pin != null)
                 val v = r.datos
+                val codigo = modelo.ultimoCodigo
                 when {
                     r.exito && v != null -> mostrar(v)
-                    modelo.ultimoCodigo == 401 -> vista.sesionExpirada()
-                    modelo.ultimoCodigo == 409 && r.mensaje.contains("cancel") -> vista.viajeCancelado(r.mensaje)
+                    codigo == 401 -> vista.sesionExpirada()
+                    codigo == 409 && r.mensaje.contains("cancel") -> vista.viajeCancelado(r.mensaje)
+                    pin != null && (codigo == 422 || codigo == 429) -> vista.mostrarErrorPin(r.mensaje, codigo == 429)
                     else -> vista.mostrarError(r.mensaje)
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                vista.mostrarCargando(false)
-                vista.mostrarError("Error de conexión: " + e.localizedMessage)
+                cargando(false, pin != null)
+                val mensaje = "Error de conexión: " + e.localizedMessage
+                if (pin != null) vista.mostrarErrorPin(mensaje, false) else vista.mostrarError(mensaje)
             } finally {
                 ocupado = false
             }
         }
+    }
+
+    private fun cargando(cargando: Boolean, conPin: Boolean) {
+        vista.mostrarCargando(cargando)
+        if (conPin) vista.mostrarCargandoPin(cargando)
     }
 
     fun pedirCancelar() {

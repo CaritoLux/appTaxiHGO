@@ -7,7 +7,11 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import mx.com.bandline.apptaxihgo.R
+import mx.com.bandline.apptaxihgo.model.GestionModel
 import mx.com.bandline.apptaxihgo.model.dataSesionIniciada
 import mx.com.bandline.apptaxihgo.presenter.LoginPresenter
 
@@ -28,7 +32,10 @@ class ActivityLogin : AppCompatActivity() {
         val tokenGuardado = prefs.getString("token", "")
         val rolGuardado = prefs.getString("rol", "")
 
-        if (!tokenGuardado.isNullOrEmpty()) {
+        // La app es solo para pasajeros y conductores; la base y el administrador usan la web
+        if (!tokenGuardado.isNullOrEmpty() && rolGuardado != "CONDUCTOR" && rolGuardado != "PASAJERO") {
+            prefs.edit().clear().apply()
+        } else if (!tokenGuardado.isNullOrEmpty()) {
             val intent = if (rolGuardado == "CONDUCTOR") {
                 Intent(this, ActivityInicioConductor::class.java)
             } else {
@@ -77,6 +84,17 @@ class ActivityLogin : AppCompatActivity() {
     }
 
     fun loginExitoso(datos: dataSesionIniciada) {
+        if (datos.usuario.rol != "CONDUCTOR" && datos.usuario.rol != "PASAJERO") {
+            // BASE o ADMINISTRADOR: se revoca el token recién creado y no se guarda nada
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    GestionModel(datos.token).cerrarSesion()
+                } catch (e: Exception) {
+                }
+            }
+            mostrarErrorServidor(getString(R.string.cuenta_no_acceso))
+            return
+        }
         //guarda el token y rol
         val prefs = getSharedPreferences("sesion_taxihgo", Context.MODE_PRIVATE)
         prefs.edit()

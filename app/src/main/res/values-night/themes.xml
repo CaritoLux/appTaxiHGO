@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.AppTaxiHGO" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorError">@color/rojo_error</item>
-    </style>
+    <!-- El diseño de TaxiH-GO es solo claro: en modo oscuro se usa el mismo tema -->
+    <style name="Theme.AppTaxiHGO" parent="Base.Theme.AppTaxiHGO" />
 </resources>

@@ -21,6 +21,8 @@ class CuentaPresenter(private val vista: ActivityCuenta) {
                 val respuesta = modelo.obtenerPerfil(token)
                 if (respuesta.exito && respuesta.datos != null) {
                     vista.mostrarPerfil(respuesta.datos)
+                } else if (respuesta.mensaje.contains("sesión", ignoreCase = true)) {
+                    vista.sesionCerrada()
                 } else {
                     vista.mostrarError(respuesta.mensaje)
                 }

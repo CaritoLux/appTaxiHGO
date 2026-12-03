@@ -1,14 +1,17 @@
 package mx.com.bandline.apptaxihgo.view
+
 import android.os.CountDownTimer
 import android.view.MotionEvent
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
-data class BotonEmergencia(
-    private val activity: ActivityViajePasajero,
+
+/** Botón SOS: hay que mantenerlo presionado 3 s para que no se mande por error (P20). */
+class BotonEmergencia(
     private val fondo: View,
     private val progreso: ProgressBar,
-    private val texto: TextView
+    private val texto: TextView,
+    private val alCompletar: () -> Unit
 ) {
     private val duracion = 3000L
     private var cuenta: CountDownTimer? = null
@@ -57,7 +60,7 @@ data class BotonEmergencia(
                 progreso.progress = duracion.toInt()
                 enviando = true
                 texto.text = "Enviando alerta…"
-                activity.enviarEmergencia()
+                alCompletar()
             }
         }.start()
     }
@@ -68,6 +71,7 @@ data class BotonEmergencia(
             reiniciar()
         }
     }
+
     fun reiniciar() {
         enviando = false
         progreso.progress = 0

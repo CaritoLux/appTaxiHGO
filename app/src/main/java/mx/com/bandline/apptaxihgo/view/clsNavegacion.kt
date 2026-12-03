@@ -8,6 +8,7 @@ import android.widget.Toast
 object clsNavegacion {
 
     const val EXTRA_ID_VIAJE = "ID_VIAJE"
+    const val EXTRA_AL_TERMINAR = "AL_TERMINAR"
     const val EXTRA_ORIGEN_DIRECCION = "ORIGEN_DIRECCION"
     const val EXTRA_ORIGEN_LAT = "ORIGEN_LAT"
     const val EXTRA_ORIGEN_LNG = "ORIGEN_LNG"
@@ -38,9 +39,11 @@ object clsNavegacion {
             false
         }
     }
-    fun irACalificar(activity: Activity, idViaje: Int): Boolean {
+    /** [alTerminar] = true cuando se abre al finalizar el viaje: al enviar u omitir regresa al inicio. */
+    fun irACalificar(activity: Activity, idViaje: Int, alTerminar: Boolean = false): Boolean {
         val intent = Intent()
         intent.putExtra(EXTRA_ID_VIAJE, idViaje)
+        intent.putExtra(EXTRA_AL_TERMINAR, alTerminar)
         return abrir(activity, CALIFICAR, intent)
     }
     fun irAReportar(activity: Activity, idViaje: Int): Boolean {
@@ -63,32 +66,17 @@ object clsNavegacion {
     }
     const val MIS_DOCUMENTOS = PAQUETE + "ActivityMisDocumentos"
 
-    fun abrirMisDocumentos(activity: Activity) {
-        if (abrir(activity, nombreClase = MIS_DOCUMENTOS, Intent(), avisar = false)) return
-        val web = "https://bandline.com.mx/webtaxihgo/"
-        if (web.isNotEmpty()) {
-            try {
-                val baseUrl = if (web.endsWith("/")) web else "$web/"
-                activity.startActivity(
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        android.net.Uri.parse("${baseUrl}conductor/panel.php")
-                    )
-                )
-                Toast.makeText(
-                    activity,
-                    "Tus documentos se administran en la web de TaxiH-GO!.",
-                    Toast.LENGTH_LONG
-                ).show()
-                return
-            } catch (e: ActivityNotFoundException) {
-            }
-        }
-        Toast.makeText(
-            activity,
-            "Por ahora tus documentos se administran desde la web de TaxiH-GO!.",
-            Toast.LENGTH_LONG
-        ).show()
+    const val EXTRA_COMO_INICIO = "COMO_INICIO"
+
+    /**
+     * C01 Mis documentos. [comoInicio] = true cuando el conductor todavía no está autorizado:
+     * la pantalla sustituye al inicio (sin regresar) y muestra Cerrar sesión.
+     */
+    fun abrirMisDocumentos(activity: Activity, comoInicio: Boolean = false) {
+        val intent = Intent(activity, ActivityMisDocumentos::class.java)
+        intent.putExtra(EXTRA_COMO_INICIO, comoInicio)
+        if (comoInicio) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        activity.startActivity(intent)
     }
 
     fun irAlInicio(activity: Activity) {
