@@ -8,7 +8,7 @@ class LugaresModel {
 
     // Lugares de Huejutla que coinciden con lo que escribió el pasajero
     suspend fun buscar(texto: String, lat: Double?, lng: Double?): dataRespuesta<List<dataLugar>> {
-        val response = RetrofitCliente.apiService.buscar(texto, lat, lng, 10, clsUbicacion.BBOX_HUEJUTLA)
+        val response = RetrofitCliente.photonService.buscar(texto, lat, lng, 10, clsUbicacion.BBOX_HUEJUTLA)
         val cuerpo = response.body()
         if (!response.isSuccessful || cuerpo == null) {
             return dataRespuesta(exito = false, mensaje = "No pudimos buscar lugares en este momento (${response.code()}). Inténtalo de nuevo.")
@@ -22,7 +22,7 @@ class LugaresModel {
 
     // Dirección de un punto del mapa (para "Te recogemos en" y "Fijar el destino en el mapa")
     suspend fun direccion(lat: Double, lng: Double): dataLugar {
-        val response = RetrofitCliente.apiService.direccion(lat, lng, 1)
+        val response = RetrofitCliente.photonService.direccion(lat, lng, 1)
         val primero = response.body()?.features?.firstOrNull()
         val lugar = if (primero != null) convertir(primero, true) else null
         // Se guardan las coordenadas del punto que eligió el pasajero, no las del lugar que encontró Photon

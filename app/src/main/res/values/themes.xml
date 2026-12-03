@@ -8,10 +8,82 @@
         <item name="colorSurface">@color/blanco</item>
         <item name="colorOnSurface">@color/tinta</item>
         <item name="colorError">@color/peligro</item>
+        <!-- Superficies en blanco y gris: sin el tinte morado que Material 3 pone por defecto -->
+        <item name="colorPrimaryContainer">@color/marca_suave</item>
+        <item name="colorOnPrimaryContainer">@color/tinta</item>
+        <item name="colorSecondaryContainer">@color/marca_suave</item>
+        <item name="colorOnSecondaryContainer">@color/tinta</item>
+        <item name="colorSurfaceVariant">@color/relleno</item>
+        <item name="colorOnSurfaceVariant">@color/tinta_2</item>
+        <item name="colorOutline">@color/linea</item>
+        <item name="colorOutlineVariant">@color/relleno_2</item>
+        <item name="colorSurfaceContainerLowest">@color/blanco</item>
+        <item name="colorSurfaceContainerLow">@color/blanco</item>
+        <item name="colorSurfaceContainer">@color/blanco</item>
+        <item name="colorSurfaceContainerHigh">@color/blanco</item>
+        <item name="colorSurfaceContainerHighest">@color/relleno</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
+        <!-- Una sola tipografía para todos los botones: 16sp, medio, sin espaciado entre letras -->
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.TaxiHGO.Boton</item>
+        <item name="textAppearanceButton">@style/TextAppearance.TaxiHGO.Boton</item>
         <item name="materialButtonStyle">@style/Widget.TaxiHGO.Boton</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.TaxiHGO.Boton.Contorno</item>
+        <item name="borderlessButtonStyle">@style/Widget.TaxiHGO.Boton.Texto</item>
+        <item name="bottomNavigationStyle">@style/Widget.TaxiHGO.Navegacion</item>
+        <!-- Diálogos: fondo blanco y botones en negro (el amarillo sobre blanco no se lee) -->
+        <item name="alertDialogTheme">@style/ThemeOverlay.TaxiHGO.Dialogo</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.TaxiHGO.Dialogo</item>
+    </style>
+
+    <style name="TextAppearance.TaxiHGO.Boton" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+    </style>
+
+    <style name="ThemeOverlay.TaxiHGO.Dialogo" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="colorPrimary">@color/tinta</item>
+        <item name="colorSurface">@color/blanco</item>
+        <item name="colorSurfaceContainerHigh">@color/blanco</item>
+        <item name="colorOnSurface">@color/tinta</item>
+        <item name="colorOnSurfaceVariant">@color/tinta_2</item>
+        <item name="colorControlActivated">@color/tinta</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.TaxiHGO.Dialogo.Boton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.TaxiHGO.Dialogo.Boton.Secundario</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.TaxiHGO.Dialogo.Boton.Secundario</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.TaxiHGO.Dialogo.Titulo</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.TaxiHGO.Dialogo.Titulo</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.TaxiHGO.Dialogo.Texto</item>
+    </style>
+    <style name="TextAppearance.TaxiHGO.Dialogo.Titulo" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/tinta</item>
+    </style>
+    <style name="TextAppearance.TaxiHGO.Dialogo.Texto" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/tinta_2</item>
+    </style>
+    <style name="Widget.TaxiHGO.Dialogo.Boton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textAppearance">@style/TextAppearance.TaxiHGO.Boton</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Widget.TaxiHGO.Dialogo.Boton.Secundario">
+        <item name="android:textColor">@color/tinta_2</item>
+    </style>
+
+    <!-- Títulos de pantalla (Mi viaje, Mis viajes, Cuenta…) -->
+    <style name="Texto.Titulo1">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Theme.AppTaxiHGO" parent="Base.Theme.AppTaxiHGO" />
@@ -49,9 +121,12 @@
     <!-- Botones -->
     <style name="Widget.TaxiHGO.Boton" parent="Widget.Material3.Button">
         <item name="android:minHeight">56dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.TaxiHGO.Boton</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
         <item name="backgroundTint">@color/fondo_boton_principal</item>
         <item name="android:textColor">@color/tinta</item>
         <item name="cornerRadius">28dp</item>
@@ -65,10 +140,29 @@
         <item name="android:textSize">14sp</item>
         <item name="iconTint">@color/tinta</item>
     </style>
-    <style name="Widget.TaxiHGO.Boton.TextoPeligro" parent="Widget.Material3.Button.TextButton">
+    <style name="Widget.TaxiHGO.Boton.TextoPeligro" parent="Widget.TaxiHGO.Boton.Texto">
         <item name="android:textColor">@color/peligro</item>
+    </style>
+    <!-- Pestañas 7 días / 30 días / Todo: segmentos sin márgenes internos (evita rayas en las orillas) -->
+    <style name="Widget.TaxiHGO.Boton.Segmento" parent="Widget.TaxiHGO.Boton.Contorno">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+    <!-- Botón con borde gris (Compartir viaje, Reportar incidente, pestañas de Mis viajes) -->
+    <style name="Widget.TaxiHGO.Boton.Contorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.TaxiHGO.Boton</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="iconTint">@color/tinta</item>
+        <item name="strokeColor">@color/linea</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:maxLines">1</item>
     </style>
     <style name="Widget.TaxiHGO.BotonCircular" parent="Widget.Material3.Button.IconButton.Filled">
         <item name="android:layout_width">48dp</item>
@@ -94,9 +188,11 @@
 
     <style name="Widget.TaxiHGO.Boton.Texto" parent="Widget.Material3.Button.TextButton">
         <item name="android:textColor">@color/tinta</item>
+        <item name="android:textAppearance">@style/TextAppearance.TaxiHGO.Boton</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">14sp</item>
+        <item name="iconTint">@color/tinta</item>
     </style>
 
     <!-- Campos de captura: gris claro con esquinas de 14dp (diseño) -->
@@ -129,10 +225,19 @@
     </style>
     <style name="Widget.TaxiHGO.Navegacion" parent="Widget.Material3.BottomNavigationView">
         <item name="android:background">@color/blanco</item>
-        <item name="itemIconTint">@color/tinta</item>
-        <item name="itemTextColor">@color/tinta</item>
+        <item name="itemIconTint">@color/color_nav_pasajero</item>
+        <item name="itemTextColor">@color/color_nav_pasajero</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.TaxiHGO.Navegacion.Activa</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.TaxiHGO.Navegacion</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.TaxiHGO.Navegacion.Indicador</item>
         <item name="labelVisibilityMode">labeled</item>
+    </style>
+    <style name="TextAppearance.TaxiHGO.Navegacion" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TaxiHGO.Navegacion.Activa">
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
     <style name="Widget.TaxiHGO.Navegacion.Indicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/marca</item>

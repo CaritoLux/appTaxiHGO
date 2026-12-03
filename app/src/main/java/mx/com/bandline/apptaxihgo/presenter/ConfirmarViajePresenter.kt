@@ -96,10 +96,10 @@ class ConfirmarViajePresenter(private val vista: ActivityConfirmarViaje) {
                 vista.mostrarPidiendo(false)
                 val viaje = respuesta.datos
                 when {
-                    respuesta.exito && viaje != null -> vista.viajeCreado(viaje.folio)
+                    respuesta.exito && viaje != null -> vista.viajeCreado(viaje.idViaje)
                     respuesta.codigo == "VIAJE_ACTIVO" && viaje != null -> {
                         vista.mostrarMensaje(respuesta.mensaje)
-                        vista.viajeCreado(viaje.folio)
+                        vista.viajeCreado(viaje.idViaje)
                     }
                     respuesta.codigo == "TARIFA_CAMBIO" -> {
                         vista.mostrarMensaje(respuesta.mensaje)

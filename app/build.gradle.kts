@@ -46,6 +46,11 @@ android {
     }
 }
 
+// Nombre del APK al compilar: TaxiH-Go!-debug.apk / TaxiH-Go!-release.apk (en lugar de app-debug.apk)
+base {
+    archivesName.set("TaxiH-Go!")
+}
+
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
     implementation("com.google.firebase:firebase-analytics")

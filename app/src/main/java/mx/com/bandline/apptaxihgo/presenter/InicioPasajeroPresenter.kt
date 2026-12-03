@@ -13,6 +13,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import mx.com.bandline.apptaxihgo.model.CuentaModel
 import mx.com.bandline.apptaxihgo.model.LugaresModel
 import mx.com.bandline.apptaxihgo.model.SolicitudModel
+import mx.com.bandline.apptaxihgo.model.ViajeModel
 import mx.com.bandline.apptaxihgo.model.clsUbicacion
 import mx.com.bandline.apptaxihgo.model.dataLugar
 import mx.com.bandline.apptaxihgo.view.ActivityInicioPasajero
@@ -26,11 +27,16 @@ class InicioPasajeroPresenter(private val vista: ActivityInicioPasajero) {
         const val AVISO_SIN_SENAL = 3
         const val AVISO_FUERA_DE_ZONA = 4
         private const val CADA_CUANTO_MS = 10000L
+        // Viaje activo: mientras busca taxi se consulta seguido (así el servidor sigue ofreciendo el viaje)
+        private const val VIAJE_BUSCANDO_MS = 5000L
+        private const val VIAJE_EN_MARCHA_MS = 10000L
+        private const val SIN_VIAJE_MS = 20000L
     }
 
     private val modelo = SolicitudModel()
     private val lugares = LugaresModel()
     private val cuenta = CuentaModel()
+    private val viajes = ViajeModel()
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private var token = ""
     private var buscarTaxis: Job? = null
@@ -40,6 +46,10 @@ class InicioPasajeroPresenter(private val vista: ActivityInicioPasajero) {
     private var leyendoGps = false
     private var permisoPedido = false
     private var dentroZona = true
+    private var vigilarViaje: Job? = null
+    private var idViajeVisto = 0
+    private var estadoViajeVisto: String? = null
+    private var primeraRevision = true
 
     fun iniciar(token: String) {
         this.token = token
@@ -67,6 +77,7 @@ class InicioPasajeroPresenter(private val vista: ActivityInicioPasajero) {
     // Al volver a la pantalla: busca taxis cada 10 s y, si falta, lee el GPS
     fun reanudar() {
         buscarTaxis?.cancel()
+        vigilarViajeActivo()
         buscarTaxis = scope.launch {
             while (isActive) {
                 val punto = recogida
@@ -89,6 +100,53 @@ class InicioPasajeroPresenter(private val vista: ActivityInicioPasajero) {
 
     fun pausar() {
         buscarTaxis?.cancel()
+        vigilarViaje?.cancel()
+    }
+
+    // Revisa si el pasajero tiene un viaje en marcha (obtener_estado_viaje.php sin id_viaje).
+    // Se abre Mi viaje solo: al entrar a la app con un viaje activo y cuando un conductor acepta
+    // el viaje que estaba buscando taxi. En los demás casos se muestra la tarjeta "Tienes un viaje en marcha".
+    private fun vigilarViajeActivo() {
+        vigilarViaje?.cancel()
+        vigilarViaje = scope.launch {
+            while (isActive) {
+                delay(revisarViajeActivo())
+            }
+        }
+    }
+
+    private suspend fun revisarViajeActivo(): Long {
+        try {
+            val respuesta = viajes.estado(token, 0)
+            if (respuesta.codigo == "SESION_VENCIDA" || viajes.ultimoCodigo == 401) {
+                vista.sesionVencida()
+                return Long.MAX_VALUE
+            }
+            val viaje = respuesta.datos
+            if (!respuesta.exito || viaje == null || !viaje.activo) {
+                idViajeVisto = 0
+                estadoViajeVisto = null
+                primeraRevision = false
+                vista.ocultarViajeActivo()
+                return SIN_VIAJE_MS
+            }
+            val buscando = viaje.estado == "BUSCANDO"
+            val conductorAcepto = !buscando && viaje.idViaje == idViajeVisto && estadoViajeVisto == "BUSCANDO"
+            val abrir = primeraRevision || conductorAcepto
+            primeraRevision = false
+            idViajeVisto = viaje.idViaje
+            estadoViajeVisto = viaje.estado
+            if (abrir) {
+                vista.abrirMiViaje(viaje.idViaje)
+            } else {
+                vista.mostrarViajeActivo(viaje.idViaje, viaje.estadoTexto.ifBlank { viaje.mensaje })
+            }
+            return if (buscando) VIAJE_BUSCANDO_MS else VIAJE_EN_MARCHA_MS
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return VIAJE_EN_MARCHA_MS // sin internet: se vuelve a intentar
+        }
     }
 
     fun permisoRespondido(concedido: Boolean) {

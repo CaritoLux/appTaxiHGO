@@ -23,11 +23,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_regresar"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.TaxiHGO.Boton.Texto"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:text="←"
-                android:textColor="#111111"
+                android:textColor="@color/tinta"
                 android:textSize="22sp" />
 
             <TextView
@@ -35,8 +35,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Crear cuenta"
-                android:textColor="#111111"
-                android:textSize="26sp"
+                android:textColor="@color/tinta"
+                android:textSize="28sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -45,17 +45,16 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="20dp"
                 android:text="Solo te tomará un minuto."
-                android:textColor="#666666"
+                android:textColor="@color/tinta_2"
                 android:textSize="14sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:text="¿Cómo usarás TaxiH-GO!?"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="¿Cómo usarás TaxiH-GO!?"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -74,7 +73,7 @@
                     app:cardBackgroundColor="#FFFFFF"
                     app:cardCornerRadius="12dp"
                     app:checkedIcon="@null"
-                    app:strokeColor="#111111"
+                    app:strokeColor="@color/tinta"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -86,16 +85,15 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pasajero"
-                            android:textColor="#111111"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:fontFamily="sans-serif-medium" android:text="Pasajero"
+                            android:textColor="@color/tinta"
+                            android:textSize="15sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Pido viajes"
-                            android:textColor="#666666"
+                            android:textColor="@color/tinta_2"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -123,16 +121,15 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Conductor"
-                            android:textColor="#111111"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:fontFamily="sans-serif-medium" android:text="Conductor"
+                            android:textColor="@color/tinta"
+                            android:textSize="15sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Manejo un taxi"
-                            android:textColor="#666666"
+                            android:textColor="@color/tinta_2"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -143,7 +140,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#D32F2F"
+                android:textColor="@color/peligro"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -152,22 +149,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="4dp"
-                android:text="Nombre(s)"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Nombre(s)"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_nombre"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="#111111"
+                app:boxStrokeColor="@color/tinta"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -175,7 +171,7 @@
                     android:layout_height="wrap_content"
                     android:hint="Ej. Ana"
                     android:inputType="textPersonName"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -197,22 +193,21 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Apellido paterno"
-                        android:textColor="#111111"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:text="Apellido paterno"
+                        android:textColor="@color/tinta"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/til_apellido_paterno"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:boxBackgroundColor="#F5F5F5"
+                        app:boxBackgroundColor="@color/relleno"
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:boxStrokeColor="#111111"
+                        app:boxStrokeColor="@color/tinta"
                         app:hintEnabled="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -220,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:hint="Rodríguez"
                             android:inputType="textPersonName"
-                            android:textColor="#111111"
+                            android:textColor="@color/tinta"
                             android:textColorHint="#888888" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
@@ -236,24 +231,23 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Apellido materno"
-                        android:textColor="#111111"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:text="Apellido materno"
+                        android:textColor="@color/tinta"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/til_apellido_materno"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:boxBackgroundColor="#F5F5F5"
+                        app:boxBackgroundColor="@color/relleno"
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:boxStrokeColor="#111111"
+                        app:boxStrokeColor="@color/tinta"
                         app:helperText="Opcional"
-                        app:helperTextTextColor="#666666"
+                        app:helperTextTextColor="@color/tinta_2"
                         app:hintEnabled="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -261,7 +255,7 @@
                             android:layout_height="wrap_content"
                             android:hint="Hernández"
                             android:inputType="textPersonName"
-                            android:textColor="#111111"
+                            android:textColor="@color/tinta"
                             android:textColorHint="#888888" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
@@ -273,22 +267,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="4dp"
-                android:text="Teléfono celular (10 dígitos)"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Teléfono celular (10 dígitos)"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_telefono"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="#111111"
+                app:boxStrokeColor="@color/tinta"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -297,7 +290,7 @@
                     android:hint="7710000000"
                     android:inputType="phone"
                     android:maxLength="10"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -320,22 +313,21 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Código Postal"
-                        android:textColor="#111111"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:text="Código Postal"
+                        android:textColor="@color/tinta"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/til_codigo_postal"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:boxBackgroundColor="#F5F5F5"
+                        app:boxBackgroundColor="@color/relleno"
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:boxStrokeColor="#111111"
+                        app:boxStrokeColor="@color/tinta"
                         app:hintEnabled="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -344,7 +336,7 @@
                             android:hint="Ej. 43000"
                             android:inputType="number"
                             android:maxLength="5"
-                            android:textColor="#111111"
+                            android:textColor="@color/tinta"
                             android:textColorHint="#888888" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
@@ -360,22 +352,21 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:text="Colonia"
-                        android:textColor="#111111"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-medium" android:text="Colonia"
+                        android:textColor="@color/tinta"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/til_colonia"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:boxBackgroundColor="#F5F5F5"
+                        app:boxBackgroundColor="@color/relleno"
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:boxStrokeColor="#111111"
+                        app:boxStrokeColor="@color/tinta"
                         app:hintEnabled="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -383,7 +374,7 @@
                             android:layout_height="wrap_content"
                             android:hint="Ej. Centro"
                             android:inputType="textPostalAddress"
-                            android:textColor="#111111"
+                            android:textColor="@color/tinta"
                             android:textColorHint="#888888" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
@@ -395,22 +386,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="4dp"
-                android:text="Calle y número"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Calle y número"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_calle"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="#111111"
+                app:boxStrokeColor="@color/tinta"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -418,7 +408,7 @@
                     android:layout_height="wrap_content"
                     android:hint="Ej. Av. Juárez 15"
                     android:inputType="textPostalAddress"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -428,22 +418,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="4dp"
-                android:text="Correo electrónico"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Correo electrónico"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_correo"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="#111111"
+                app:boxStrokeColor="@color/tinta"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -451,7 +440,7 @@
                     android:layout_height="wrap_content"
                     android:hint="correo@ejemplo.com"
                     android:inputType="textEmailAddress"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -460,26 +449,25 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="4dp"
-                android:text="Contraseña"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Contraseña"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_contrasena"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="#111111"
+                app:boxStrokeColor="@color/tinta"
                 app:endIconMode="password_toggle"
-                app:endIconTint="#666666"
+                app:endIconTint="@color/tinta_2"
                 app:helperText="De 8 a 20 caracteres, con mayúscula, minúscula, número y símbolo."
-                app:helperTextTextColor="#666666"
+                app:helperTextTextColor="@color/tinta_2"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -487,7 +475,7 @@
                     android:layout_height="wrap_content"
                     android:hint="Escribe tu contraseña"
                     android:inputType="textPassword"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -496,24 +484,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="4dp"
-                android:text="Confirmar contraseña"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Confirmar contraseña"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_confirmar_contrasena"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="#111111"
+                app:boxStrokeColor="@color/tinta"
                 app:endIconMode="password_toggle"
-                app:endIconTint="#666666"
+                app:endIconTint="@color/tinta_2"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -521,7 +508,7 @@
                     android:layout_height="wrap_content"
                     android:hint="Repítela para confirmar"
                     android:inputType="textPassword"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -537,28 +524,25 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Acepto el "
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_leer_aviso"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.TaxiHGO.Boton.Texto"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minWidth="0dp"
                     android:paddingStart="0dp"
                     android:text="Aviso de privacidad"
-                    android:textAllCaps="false"
-                    android:textColor="#111111"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/tinta" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_error_aviso"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#D32F2F"
+                android:textColor="@color/peligro"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
@@ -569,10 +553,7 @@
                 android:layout_marginTop="20dp"
                 android:backgroundTint="#F5B800"
                 android:text="Registrarme"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:textColor="@color/tinta"
                 app:cornerRadius="27dp" />
 
         </LinearLayout>

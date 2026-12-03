@@ -16,20 +16,19 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_regresar"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.TaxiHGO.Boton.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="← Regresar"
-            android:textAllCaps="false"
-            android:textColor="#111111" />
+            android:textColor="@color/tinta" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="Mis viajes"
-            android:textColor="#111111"
+            android:textColor="@color/tinta"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -44,33 +43,30 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_7_dias"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.TaxiHGO.Boton.Segmento"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="7 días"
-                android:textAllCaps="false"
-                android:textColor="#111111" />
+                android:textColor="@color/tinta" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_30_dias"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.TaxiHGO.Boton.Segmento"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="30 días"
-                android:textAllCaps="false"
-                android:textColor="#111111" />
+                android:textColor="@color/tinta" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_todo"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.TaxiHGO.Boton.Segmento"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Todo"
-                android:textAllCaps="false"
-                android:textColor="#111111" />
+                android:textColor="@color/tinta" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <!-- Totales del periodo: solo se ven si entra un CONDUCTOR (C25) -->
@@ -94,14 +90,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Viajes terminados"
-                    android:textColor="#666666"
+                    android:textColor="@color/tinta_2"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tv_finalizados"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textSize="20sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -116,14 +112,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Total cobrado"
-                    android:textColor="#666666"
+                    android:textColor="@color/tinta_2"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tv_total_tarifas"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textSize="20sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -145,7 +141,7 @@
             android:layout_marginTop="48dp"
             android:gravity="center"
             android:text="Aún no tienes viajes en este periodo."
-            android:textColor="#666666"
+            android:textColor="@color/tinta_2"
             android:textSize="15sp"
             android:visibility="gone" />
 

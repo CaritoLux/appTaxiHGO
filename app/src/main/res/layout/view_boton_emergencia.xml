@@ -22,8 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:text="SOS · Mantén presionado 3 s"
-        android:textColor="#C62828"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:fontFamily="sans-serif-medium" android:text="SOS · Mantén presionado 3 s"
+        android:textColor="@color/peligro"
+        android:textSize="15sp" />
 </FrameLayout>

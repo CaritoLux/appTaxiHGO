@@ -29,10 +29,6 @@ import org.maplibre.android.MapLibre
 // Módulo 3 · Inicio del pasajero: mapa con su ubicación, taxis cercanos y "¿A dónde vas?"
 class ActivityInicioPasajero : AppCompatActivity() {
 
-    companion object {
-        // Confirmar viaje regresa aquí con el folio del viaje creado para abrir Mi viaje (Módulo 5)
-        const val EXTRA_FOLIO_NUEVO = "FOLIO_NUEVO"
-    }
 
     private lateinit var presenter: InicioPasajeroPresenter
     private lateinit var mapa: clsMapa
@@ -46,6 +42,9 @@ class ActivityInicioPasajero : AppCompatActivity() {
     private lateinit var cardBuscar: MaterialCardView
     private lateinit var btnMiUbicacion: MaterialCardView
     private lateinit var navegacion: BottomNavigationView
+    private lateinit var cardViajeActivo: MaterialCardView
+    private lateinit var tvViajeActivoEstado: TextView
+    private var idViajeActivo = 0
     private var tipoAviso = 0
 
     private val pedirPermiso = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permisos ->
@@ -73,6 +72,9 @@ class ActivityInicioPasajero : AppCompatActivity() {
         cardBuscar = findViewById(R.id.card_buscar)
         btnMiUbicacion = findViewById(R.id.btn_mi_ubicacion)
         navegacion = findViewById(R.id.navegacion)
+        cardViajeActivo = findViewById(R.id.card_viaje_activo)
+        tvViajeActivoEstado = findViewById(R.id.tv_viaje_activo_estado)
+        cardViajeActivo.setOnClickListener { if (idViajeActivo > 0) abrirMiViaje(idViajeActivo) }
 
         presenter = InicioPasajeroPresenter(this)
         mapa = clsMapa(this, findViewById(R.id.mapa), lifecycle)
@@ -103,13 +105,6 @@ class ActivityInicioPasajero : AppCompatActivity() {
         // Token guardado al iniciar sesión (Módulo 1)
         val prefs = getSharedPreferences("sesion_taxihgo", Context.MODE_PRIVATE)
         presenter.iniciar(prefs.getString("token", "") ?: "")
-        revisarViajeNuevo(intent)
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        revisarViajeNuevo(intent)
     }
 
     override fun onResume() {
@@ -128,13 +123,23 @@ class ActivityInicioPasajero : AppCompatActivity() {
         super.onDestroy()
     }
 
-    // Después de pedir el taxi se abre Mi viaje (Módulo 5) por su nombre
-    private fun revisarViajeNuevo(intent: Intent) {
-        val folio = intent.getStringExtra(EXTRA_FOLIO_NUEVO) ?: return
-        intent.removeExtra(EXTRA_FOLIO_NUEVO)
-        if (!clsNavegacion.abrir(this, clsNavegacion.MI_VIAJE, folio)) {
-            Toast.makeText(this, "Pedimos tu taxi (folio $folio). La pantalla Mi viaje todavía no está en la app.", Toast.LENGTH_LONG).show()
-        }
+    // Mi viaje (P10 a P17): datos del taxi, PIN de abordaje, compartir y cancelar
+    fun abrirMiViaje(idViaje: Int) {
+        if (isFinishing) return
+        val intent = Intent(this, ActivityViajePasajero::class.java)
+        intent.putExtra(clsNavegacion.EXTRA_ID_VIAJE, idViaje)
+        startActivity(intent)
+    }
+
+    fun mostrarViajeActivo(idViaje: Int, estado: String) {
+        idViajeActivo = idViaje
+        tvViajeActivoEstado.text = if (estado.isBlank()) getString(R.string.viaje_activo_ver) else "$estado · " + getString(R.string.viaje_activo_ver).lowercase()
+        cardViajeActivo.visibility = View.VISIBLE
+    }
+
+    fun ocultarViajeActivo() {
+        idViajeActivo = 0
+        cardViajeActivo.visibility = View.GONE
     }
 
     private fun accionDelAviso() {

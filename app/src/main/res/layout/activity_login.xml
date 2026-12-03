@@ -29,7 +29,7 @@
                 android:contentDescription="Logo TaxiH-GO!"
                 android:scaleType="fitCenter"
                 android:src="@drawable/logo_taxihgo"
-                app:tint="#111111" />
+                app:tint="@color/tinta" />
         </LinearLayout>
 
         <LinearLayout
@@ -42,8 +42,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Iniciar sesión"
-                android:textColor="#111111"
-                android:textSize="26sp"
+                android:textColor="@color/tinta"
+                android:textSize="28sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -52,17 +52,16 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="24dp"
                 android:text="Pide tu taxi en Huejutla en pocos pasos."
-                android:textColor="#666666"
+                android:textColor="@color/tinta_2"
                 android:textSize="14sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Correo electrónico"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Correo electrónico"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_correo"
@@ -70,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
@@ -82,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:hint="correo@ejemplo.com"
                     android:inputType="textEmailAddress"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -90,23 +89,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Contraseña"
-                android:textColor="#111111"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" android:text="Contraseña"
+                android:textColor="@color/tinta"
+                android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_contrasena"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxBackgroundColor="#F5F5F5"
+                app:boxBackgroundColor="@color/relleno"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusTopEnd="12dp"
                 app:boxCornerRadiusTopStart="12dp"
                 app:endIconMode="password_toggle"
-                app:endIconTint="#666666"
+                app:endIconTint="@color/tinta_2"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -115,21 +113,19 @@
                     android:hint="Escribe tu contraseña"
                     android:imeOptions="actionDone"
                     android:inputType="textPassword"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textColorHint="#888888" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_olvidaste_contrasena"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.TaxiHGO.Boton.Texto"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:paddingStart="0dp"
                 android:text="¿Olvidaste tu contraseña?"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textSize="13sp" />
+                android:textColor="@color/tinta" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_iniciar_sesion"
@@ -138,10 +134,7 @@
                 android:layout_marginTop="28dp"
                 android:backgroundTint="#F5B800"
                 android:text="Iniciar sesión"
-                android:textAllCaps="false"
-                android:textColor="#111111"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:textColor="@color/tinta"
                 app:cornerRadius="27dp" />
 
             <LinearLayout
@@ -155,22 +148,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="¿No tienes cuenta? "
-                    android:textColor="#666666"
+                    android:textColor="@color/tinta_2"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_crear_cuenta"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.TaxiHGO.Boton.Texto"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minWidth="0dp"
                     android:paddingStart="4dp"
                     android:paddingEnd="4dp"
                     android:text="Crear cuenta"
-                    android:textAllCaps="false"
-                    android:textColor="#111111"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/tinta" />
             </LinearLayout>
 
         </LinearLayout>

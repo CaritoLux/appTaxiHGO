@@ -196,12 +196,14 @@ class ActivityConfirmarViaje : AppCompatActivity() {
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }
 
-    // P08: viaje creado. Se regresa al inicio, que abre Mi viaje (Módulo 5) con el folio.
-    fun viajeCreado(folio: String) {
-        val intent = Intent(this, ActivityInicioPasajero::class.java)
-        intent.putExtra(ActivityInicioPasajero.EXTRA_FOLIO_NUEVO, folio)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        startActivity(intent)
+    // P08: viaje creado. Se abre Mi viaje encima del inicio (sin Elegir destino ni Confirmar detrás):
+    // ahí el pasajero ve "Buscando taxi…" y, cuando un conductor acepta, los datos del taxi y su PIN.
+    fun viajeCreado(idViaje: Int) {
+        val inicio = Intent(this, ActivityInicioPasajero::class.java)
+        inicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val miViaje = Intent(this, ActivityViajePasajero::class.java)
+        miViaje.putExtra(clsNavegacion.EXTRA_ID_VIAJE, idViaje)
+        startActivities(arrayOf(inicio, miViaje))
         finish()
     }
 

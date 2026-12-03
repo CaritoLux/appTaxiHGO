@@ -47,10 +47,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="@string/emergencia"
+                android:fontFamily="sans-serif-medium" android:text="@string/emergencia"
                 android:textColor="@color/peligro"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textSize="14sp" />
         </LinearLayout>
 
         <include
@@ -278,4 +277,7 @@
                 android:text="@string/cancelar_viaje" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <!-- Aviso grande: el pasajero canceló (va encima de todo) -->
+    <include layout="@layout/view_aviso_cancelado" />
 </FrameLayout>

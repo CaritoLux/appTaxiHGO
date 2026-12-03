@@ -59,7 +59,7 @@ class ConductorPresentersTest {
         val eventos = mutableListOf<String>()
         override fun mostrarViaje(viaje: dataViaje) { eventos += "viaje:${viaje.estado}" }
         override fun viajeFinalizado(viaje: dataViaje) { eventos += "finalizado" }
-        override fun viajeCancelado(mensaje: String) { eventos += "cancelado" }
+        override fun viajeCancelado(mensaje: String, viaje: dataViaje?) { eventos += "cancelado" }
         override fun mostrarSinConexion(sinConexion: Boolean) {}
         override fun mostrarCargando(cargando: Boolean) {}
         override fun mostrarError(mensaje: String) { eventos += "error:$mensaje" }

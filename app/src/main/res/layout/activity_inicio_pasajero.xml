@@ -43,8 +43,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Te recogemos en"
-                    android:textColor="#666666"
-                    android:textSize="11sp" />
+                    android:textColor="@color/tinta_2"
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tv_direccion"
@@ -53,10 +53,9 @@
                     android:ellipsize="end"
                     android:maxWidth="240dp"
                     android:maxLines="1"
-                    android:text="Buscando tu ubicación…"
-                    android:textColor="#111111"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="sans-serif-medium" android:text="Buscando tu ubicación…"
+                    android:textColor="@color/tinta"
+                    android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -107,7 +106,7 @@
             android:layout_width="36dp"
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
-            android:background="#DDDDDD" />
+            android:background="@color/linea" />
 
         <TextView
             android:id="@+id/tv_saludo"
@@ -115,16 +114,88 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="Hola"
-            android:textColor="#666666"
+            android:textColor="@color/tinta_2"
             android:textSize="13sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="¿A dónde vas?"
-            android:textColor="#111111"
+            android:textColor="@color/tinta"
             android:textSize="22sp"
             android:textStyle="bold" />
+
+        <!-- Viaje en marcha: toca para abrir Mi viaje -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_viaje_activo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/tinta"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="14dp">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_circulo_marca">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/logo_taxi"
+                        app:tint="@color/tinta" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_viaje_activo_titulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/viaje_activo_titulo"
+                        android:textColor="@color/blanco"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/tv_viaje_activo_estado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#D1D5DB"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_flecha_derecha"
+                    app:tint="@color/blanco" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Aviso: sin permiso, GPS apagado, sin señal o fuera de Huejutla -->
         <com.google.android.material.card.MaterialCardView
@@ -159,19 +230,16 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
-                    android:textColor="#111111"
+                    android:textColor="@color/tinta"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_aviso"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.TaxiHGO.Boton.Texto"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minWidth="0dp"
-                    android:textAllCaps="false"
-                    android:textColor="#111111"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/tinta" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -182,7 +250,7 @@
             android:layout_marginTop="12dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#F5F5F5"
+            app:cardBackgroundColor="@color/relleno"
             app:cardCornerRadius="26dp"
             app:cardElevation="0dp">
 
@@ -205,7 +273,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="Escribe tu destino"
-                    android:textColor="#666666"
+                    android:textColor="@color/tinta_2"
                     android:textSize="15sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -214,11 +282,11 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#EEEEEE" />
+        android:background="@color/relleno_2" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/navegacion"
-        style="@style/Widget.MaterialComponents.BottomNavigationView"
+        style="@style/Widget.TaxiHGO.Navegacion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFFFFF"

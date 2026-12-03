@@ -96,7 +96,7 @@ class ViajeConductorPresenter(
         if (v.estado != "EN_ORIGEN") llegada = null
         return when (v.estado) {
             "FINALIZADO" -> { pausar(); vista.viajeFinalizado(v); false }
-            "CANCELADO" -> { pausar(); vista.viajeCancelado(v.mensaje); false }
+            "CANCELADO" -> { pausar(); vista.viajeCancelado(v.mensaje, v); false }
             else -> { vista.mostrarViaje(v); true }
         }
     }

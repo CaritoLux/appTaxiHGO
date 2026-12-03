@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">appTaxiHGO</string>
+    <string name="app_name">TaxiH-Go!</string>
 
     <!-- Inicio conductor -->
     <string name="mapa">Mapa</string>
@@ -144,4 +144,17 @@
     <string name="cuenta_no_acceso">Esta cuenta no tiene acceso desde aquí.</string>
     <string name="conductor_taxi">Conductor · taxi %1$s</string>
     <string name="ir_al_inicio">Empezar a recibir viajes</string>
+    <!-- Inicio del pasajero: viaje en marcha -->
+    <string name="viaje_activo_titulo">Tienes un viaje en marcha</string>
+    <string name="viaje_activo_ver">Toca para ver tu viaje</string>
+    <!-- Conductor: aviso a pantalla completa cuando el pasajero cancela -->
+    <string name="cancelado_aviso_titulo">Viaje cancelado</string>
+    <string name="cancelado_aviso_mensaje">El pasajero canceló el viaje. No vayas al punto de recogida.</string>
+    <string name="cancelado_aviso_motivo">Motivo: %1$s</string>
+    <string name="cancelado_aviso_disponible">Ya estás disponible para recibir otro viaje.</string>
+    <string name="cancelado_aviso_boton">Volver al inicio</string>
+    <!-- Pasajero: confirmar la cancelación -->
+    <string name="cancelar_pregunta_viaje">¿Seguro que quieres cancelar tu viaje?</string>
+    <string name="cancelar_pregunta_solicitud">¿Seguro que quieres cancelar tu solicitud?</string>
+    <string name="cancelar_pregunta_ayuda">Elige el motivo. Al conductor le avisaremos de inmediato.</string>
 </resources>
