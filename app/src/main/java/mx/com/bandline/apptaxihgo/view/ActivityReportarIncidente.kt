@@ -33,6 +33,7 @@ class ActivityReportarIncidente : AppCompatActivity(), ReportarPresenter.Vista {
     private var token = ""
     private var idViaje = 0
     private var idTipo = 0
+    private var objetoEncontrado = false   // el conductor encontró algo en su taxi
     private var dialogo: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,6 +66,11 @@ class ActivityReportarIncidente : AppCompatActivity(), ReportarPresenter.Vista {
         btnEnviar = findViewById(R.id.btn_enviar)
 
         tvContador.text = getString(R.string.contador_500, 0)
+        objetoEncontrado = intent.getBooleanExtra(clsNavegacion.EXTRA_OBJETO_ENCONTRADO, false)
+        if (objetoEncontrado) {
+            findViewById<TextView>(R.id.tv_titulo_reporte).setText(R.string.encontre_objeto)
+            etDescripcion.setHint(R.string.objeto_encontrado_hint)
+        }
         etDescripcion.doAfterTextChanged {
             tvContador.text = getString(R.string.contador_500, it?.length ?: 0)
             if (tvErrorDescripcion.visibility == View.VISIBLE) marcar(etDescripcion, tvErrorDescripcion, null)
@@ -85,6 +91,12 @@ class ActivityReportarIncidente : AppCompatActivity(), ReportarPresenter.Vista {
         if (tipos.none { it.idTipoIncidente == idTipo }) {
             idTipo = 0
             tvTipo.text = ""
+        }
+        // "Encontré un objeto": ya va elegido "Objeto olvidado"
+        val objeto = tipos.firstOrNull { it.nombre.equals("Objeto olvidado", ignoreCase = true) }
+        if (objetoEncontrado && idTipo == 0 && objeto != null) {
+            idTipo = objeto.idTipoIncidente
+            tvTipo.text = objeto.nombre
         }
     }
 

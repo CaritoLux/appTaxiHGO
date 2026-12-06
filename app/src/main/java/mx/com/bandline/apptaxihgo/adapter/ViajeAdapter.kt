@@ -20,6 +20,7 @@ class ViajeAdapter(
         val tvFecha: TextView = itemView.findViewById(R.id.tv_fecha)
         val tvTarifa: TextView = itemView.findViewById(R.id.tv_tarifa)
         val tvEstado: TextView = itemView.findViewById(R.id.tv_estado)
+        val tvMiResena: TextView = itemView.findViewById(R.id.tv_mi_resena)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViajeViewHolder {
@@ -34,6 +35,9 @@ class ViajeAdapter(
         holder.tvFecha.text = clsFormatoViaje.fechaLista(viaje.fecha)
         holder.tvTarifa.text = clsFormatoViaje.moneda(viaje.tarifa)
         clsFormatoViaje.pintarEstado(holder.tvEstado, viaje.estado, viaje.estadoTexto)
+        val resena = clsFormatoViaje.resena(viaje.miCalificacion, viaje.miComentario)
+        holder.tvMiResena.text = resena
+        holder.tvMiResena.visibility = if (resena.isEmpty()) View.GONE else View.VISIBLE
 
         holder.itemView.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {

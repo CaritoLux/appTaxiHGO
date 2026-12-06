@@ -23,6 +23,7 @@
             android:layout_height="48dp" />
 
         <TextView
+            android:id="@+id/tv_titulo_reporte"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"

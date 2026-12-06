@@ -104,6 +104,17 @@
     <string name="reporte_enviado">Reporte enviado</string>
     <string name="viaje_folio_fecha">Viaje %1$s · %2$s</string>
     <string name="regresar">Regresar</string>
+    <string name="avisos">Avisos</string>
+    <string name="avisos_con_numero">Avisos (%1$d nuevos)</string>
+    <string name="avisos_vacio">Aquí verás lo que la base te avise sobre tus reportes y objetos olvidados.</string>
+    <string name="tus_reportes">Tus reportes</string>
+    <string name="mensaje_de_la_base">Mensaje de la base</string>
+    <string name="encontre_objeto">Encontré un objeto</string>
+    <string name="objeto_encontrado_hint">¿Qué encontraste y dónde estaba? Ej. Una mochila negra en el asiento trasero. Llévala a la base.</string>
+    <string name="confirmar_solucion_titulo">¿Ya te dieron solución?</string>
+    <string name="confirmar_solucion_mensaje">Confírmalo solo si en la base ya resolvieron tu reporte. Se cerrará el reporte.</string>
+    <string name="confirmar_objeto_titulo">¿Ya te regresaron tu objeto?</string>
+    <string name="confirmar_objeto_mensaje">Confírmalo solo cuando lo tengas contigo. Se cerrará el reporte.</string>
     <string name="url_aviso_privacidad" translatable="false">https://bandline.com.mx/webtaxihgo/politicas.php</string>
 
     <!-- Mis documentos (C01 a C06) -->

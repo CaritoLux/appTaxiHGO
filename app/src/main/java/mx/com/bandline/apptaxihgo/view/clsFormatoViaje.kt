@@ -56,6 +56,19 @@ object clsFormatoViaje {
         return SimpleDateFormat("HH:mm", espanol).format(ahora.time)
     }
 
+    // ★★★★☆ (4 de 5)
+    fun estrellas(cuantas: Int): String {
+        val n = cuantas.coerceIn(0, 5)
+        return "★".repeat(n) + "☆".repeat(5 - n)
+    }
+
+    // Lo que dejó al calificar, en una línea: ★★★★☆ · “Muy amable”. Vacío si no calificó.
+    fun resena(cuantas: Int?, comentario: String?): String {
+        if (cuantas == null) return ""
+        val texto = comentario?.trim().orEmpty()
+        return if (texto.isEmpty()) estrellas(cuantas) else estrellas(cuantas) + " · “" + texto + "”"
+    }
+
     fun moneda(cantidad: Int): String {
         return "\$" + cantidad
     }

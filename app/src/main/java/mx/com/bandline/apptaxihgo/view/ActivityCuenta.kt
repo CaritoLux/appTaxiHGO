@@ -8,7 +8,12 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
+import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import mx.com.bandline.apptaxihgo.R
+import mx.com.bandline.apptaxihgo.model.GestionModel
 import mx.com.bandline.apptaxihgo.model.dataCuenta
 import mx.com.bandline.apptaxihgo.presenter.CuentaPresenter
 
@@ -53,8 +58,29 @@ class ActivityCuenta : AppCompatActivity() {
 
         btnDocumentos.setOnClickListener { clsNavegacion.abrirMisDocumentos(this) }
 
+        findViewById<MaterialButton>(R.id.btn_avisos).setOnClickListener {
+            startActivity(Intent(this, ActivityAvisos::class.java))
+        }
+
         // Revoca el token en el servidor (y desconecta al conductor) antes de salir
         btnCerrarSesion.setOnClickListener { clsSesion.cerrar(this) }
+    }
+
+    // "Avisos (2)" mientras haya avisos sin leer
+    override fun onResume() {
+        super.onResume()
+        val token = clsNavegacion.token(this)
+        if (token.isEmpty()) return
+        val boton = findViewById<MaterialButton>(R.id.btn_avisos)
+        CoroutineScope(Dispatchers.Main).launch {
+            try {
+                val n = GestionModel(token).avisos().datos?.noLeidos ?: 0
+                boton.text = if (n > 0) getString(R.string.avisos_con_numero, n) else getString(R.string.avisos)
+                boton.setTextColor(ContextCompat.getColor(this@ActivityCuenta, if (n > 0) R.color.peligro else R.color.tinta))
+            } catch (e: Exception) {
+                // sin red: se queda "Avisos"
+            }
+        }
     }
 
     fun mostrarPerfil(perfil: dataCuenta) {

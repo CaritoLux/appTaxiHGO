@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Vibrar con el aviso de viaje cancelado -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Avisos de la base (objeto encontrado, respuesta a un reporte) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -42,6 +44,10 @@
             android:name=".view.ActivityCuenta"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".view.ActivityAvisos"
+            android:exported="false" />
 
         <activity
             android:name=".view.ActivityRegistro"
