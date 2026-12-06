@@ -129,9 +129,12 @@ class ActivityInicioConductor : AppCompatActivity(), InicioConductorContract.Vie
         navegacion.menu.findItem(R.id.nav_inicio).isChecked = true
         presenter.cargarPanel()
         if (clsUbicacion.tienePermiso(this)) iniciarGps() else pedirPermisoSiFalta()
+        clsAvisos.vigilar(this, navegacion)
+        clsAvisos.pedirPermiso(this)
     }
 
     override fun onStop() {
+        clsAvisos.detener()
         if (token.isNotEmpty()) {
             presenter.pausar()
             detenerGps()

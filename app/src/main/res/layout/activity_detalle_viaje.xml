@@ -214,6 +214,18 @@
                         android:textColor="@color/tinta" />
                 </LinearLayout>
 
+                <!-- Comentario que dejó al calificar -->
+                <TextView
+                    android:id="@+id/tv_mi_comentario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_tarjeta_gris"
+                    android:padding="12dp"
+                    android:textColor="@color/tinta"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+
                 <TextView
                     android:id="@+id/tv_motivo"
                     android:layout_width="match_parent"
@@ -225,6 +237,24 @@
                     android:textSize="13sp"
                     android:visibility="gone" />
             </LinearLayout>
+
+            <!-- Seguimiento de los reportes de este viaje -->
+            <TextView
+                android:id="@+id/tv_titulo_reportes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/tus_reportes"
+                android:textColor="@color/tinta"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/ll_reportes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_calificar"
@@ -244,6 +274,17 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="8dp"
                 android:text="Reportar incidente"
+                android:textColor="@color/tinta"
+                android:visibility="gone" />
+
+            <!-- Conductor: avisa a la base que encontró algo en su taxi -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_encontre_objeto"
+                style="@style/Widget.TaxiHGO.Boton.Contorno"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/encontre_objeto"
                 android:textColor="@color/tinta"
                 android:visibility="gone" />
         </LinearLayout>

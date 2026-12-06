@@ -45,6 +45,18 @@ class GestionModel(
     suspend fun reportar(idViaje: Int, idTipo: Int, descripcion: String): dataRespuesta<dataFolio> =
         leer(api.reportar(bearer, dataReporte(idViaje, idTipo, descripcion)))
 
+    /** Reportes del usuario; [idViaje] = 0 para todos. */
+    suspend fun incidentes(idViaje: Int): dataRespuesta<dataIncidentes> = leer(api.incidentes(bearer, idViaje))
+
+    suspend fun confirmarIncidente(idIncidente: Int): dataRespuesta<dataIncidente> =
+        leer(api.confirmarIncidente(bearer, dataConfirmarIncidente(idIncidente)))
+
+    suspend fun avisos(): dataRespuesta<dataAvisos> = leer(api.avisos(bearer))
+
+    suspend fun marcarAviso(idAviso: Int): dataRespuesta<JsonElement> = leer(api.marcarAvisos(bearer, dataMarcarAvisos(idAviso = idAviso)))
+
+    suspend fun marcarTodosLeidos(): dataRespuesta<JsonElement> = leer(api.marcarAvisos(bearer, dataMarcarAvisos(todos = true)))
+
     suspend fun documentos(): dataRespuesta<dataDocumentos> = leer(api.documentos(bearer))
 
     suspend fun guardarVehiculo(datos: dataCapturaVehiculo): dataRespuesta<dataDocumentos> =

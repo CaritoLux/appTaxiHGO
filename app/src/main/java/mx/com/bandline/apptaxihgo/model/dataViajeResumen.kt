@@ -9,5 +9,8 @@ data class dataViajeResumen(
     @SerializedName("origen") val origen: String = "",
     @SerializedName("destino") val destino: String = "",
     @SerializedName("tarifa") val tarifa: Int = 0,
-    @SerializedName("fecha") val fecha: String = ""
+    @SerializedName("fecha") val fecha: String = "",
+    // Lo que quien consulta dejó al calificar (null si no calificó o no escribió nada)
+    @SerializedName("mi_calificacion") val miCalificacion: Int? = null,
+    @SerializedName("mi_comentario") val miComentario: String? = null
 )

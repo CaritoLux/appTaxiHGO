@@ -1,7 +1,12 @@
 package mx.com.bandline.apptaxihgo.interfaceapi
 
 import com.google.gson.JsonElement
+import mx.com.bandline.apptaxihgo.model.dataAvisos
 import mx.com.bandline.apptaxihgo.model.dataCalificar
+import mx.com.bandline.apptaxihgo.model.dataConfirmarIncidente
+import mx.com.bandline.apptaxihgo.model.dataIncidente
+import mx.com.bandline.apptaxihgo.model.dataIncidentes
+import mx.com.bandline.apptaxihgo.model.dataMarcarAvisos
 import mx.com.bandline.apptaxihgo.model.dataCapturaVehiculo
 import mx.com.bandline.apptaxihgo.model.dataDocumentos
 import mx.com.bandline.apptaxihgo.model.dataFolio
@@ -17,6 +22,7 @@ import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Query
 
 /** Calificar, reportar incidentes, documentos del conductor y cerrar sesión. */
 interface ApiGestion {
@@ -28,6 +34,18 @@ interface ApiGestion {
 
     @POST("reportar_incidente.php")
     suspend fun reportar(@Header("Authorization") token: String, @Body datos: dataReporte): Response<dataRespuesta<dataFolio>>
+
+    @GET("obtener_incidentes.php")
+    suspend fun incidentes(@Header("Authorization") token: String, @Query("id_viaje") idViaje: Int): Response<dataRespuesta<dataIncidentes>>
+
+    @POST("confirmar_incidente.php")
+    suspend fun confirmarIncidente(@Header("Authorization") token: String, @Body datos: dataConfirmarIncidente): Response<dataRespuesta<dataIncidente>>
+
+    @GET("obtener_avisos.php")
+    suspend fun avisos(@Header("Authorization") token: String): Response<dataRespuesta<dataAvisos>>
+
+    @POST("marcar_avisos.php")
+    suspend fun marcarAvisos(@Header("Authorization") token: String, @Body datos: dataMarcarAvisos): Response<dataRespuesta<JsonElement>>
 
     @GET("obtener_documentos.php")
     suspend fun documentos(@Header("Authorization") token: String): Response<dataRespuesta<dataDocumentos>>

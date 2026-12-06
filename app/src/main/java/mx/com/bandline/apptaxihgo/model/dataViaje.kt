@@ -38,6 +38,7 @@ data class dataViaje(@SerializedName("origen_direccion") val origenDireccion: St
     @SerializedName("puede_calificar") val puedeCalificar: Boolean = false,
     @SerializedName("puede_reportar") val puedeReportar: Boolean = false,
     @SerializedName("mi_calificacion") val miCalificacion: Int? = null,
+    @SerializedName("mi_comentario") val miComentario: String? = null,
     // PIN de abordaje: el pasajero lo ve (pin_abordaje) y el conductor lo pide (pin_requerido) antes de iniciar
     @SerializedName("pin_abordaje") val pinAbordaje: String? = null,
     @SerializedName("pin_requerido") val pinRequerido: Boolean = false,

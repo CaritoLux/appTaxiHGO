@@ -180,6 +180,18 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_avisos"
+                style="@style/Widget.TaxiHGO.Boton.Texto"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:gravity="start|center_vertical"
+                android:text="@string/avisos"
+                android:textColor="@color/tinta"
+                app:icon="@drawable/ic_notificacion"
+                app:iconTint="@color/tinta" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_mis_documentos"
                 style="@style/Widget.TaxiHGO.Boton.Texto"
                 android:layout_width="match_parent"

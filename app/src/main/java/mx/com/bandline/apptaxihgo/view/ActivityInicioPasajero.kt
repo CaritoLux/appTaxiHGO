@@ -111,9 +111,12 @@ class ActivityInicioPasajero : AppCompatActivity() {
         super.onResume()
         navegacion.menu.findItem(R.id.nav_inicio).isChecked = true
         presenter.reanudar()
+        clsAvisos.vigilar(this, navegacion)
+        clsAvisos.pedirPermiso(this)
     }
 
     override fun onPause() {
+        clsAvisos.detener()
         presenter.pausar()
         super.onPause()
     }

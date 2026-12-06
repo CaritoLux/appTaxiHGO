@@ -9,6 +9,7 @@ object clsNavegacion {
 
     const val EXTRA_ID_VIAJE = "ID_VIAJE"
     const val EXTRA_AL_TERMINAR = "AL_TERMINAR"
+    const val EXTRA_OBJETO_ENCONTRADO = "OBJETO_ENCONTRADO"
     const val EXTRA_ORIGEN_DIRECCION = "ORIGEN_DIRECCION"
     const val EXTRA_ORIGEN_LAT = "ORIGEN_LAT"
     const val EXTRA_ORIGEN_LNG = "ORIGEN_LNG"
@@ -46,9 +47,10 @@ object clsNavegacion {
         intent.putExtra(EXTRA_AL_TERMINAR, alTerminar)
         return abrir(activity, CALIFICAR, intent)
     }
-    fun irAReportar(activity: Activity, idViaje: Int): Boolean {
+    fun irAReportar(activity: Activity, idViaje: Int, objetoEncontrado: Boolean = false): Boolean {
         val intent = Intent()
         intent.putExtra(EXTRA_ID_VIAJE, idViaje)
+        intent.putExtra(EXTRA_OBJETO_ENCONTRADO, objetoEncontrado)
         return abrir(activity, REPORTAR_INCIDENTE, intent)
     }
     fun irAConfirmarViaje(
